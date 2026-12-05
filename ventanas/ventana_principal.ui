@@ -1,0 +1,461 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>VentanaPrincipal</class>
+ <widget class="QMainWindow" name="VentanaPrincipal">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>980</width>
+    <height>680</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>900</width>
+    <height>620</height>
+   </size>
+  </property>
+  <property name="font">
+   <font>
+    <family>Segoe UI</family>
+    <pointsize>10</pointsize>
+   </font>
+  </property>
+  <property name="windowTitle">
+   <string>NutriCore - Sistema de Gestion y Seguimiento Nutricional</string>
+  </property>
+  <widget class="QWidget" name="contenedorCentral">
+   <layout class="QVBoxLayout" name="disposicionPrincipal">
+    <property name="spacing">
+     <number>16</number>
+    </property>
+    <property name="leftMargin">
+     <number>24</number>
+    </property>
+    <property name="topMargin">
+     <number>18</number>
+    </property>
+    <property name="rightMargin">
+     <number>24</number>
+    </property>
+    <property name="bottomMargin">
+     <number>18</number>
+    </property>
+    <item>
+     <widget class="QLabel" name="lblTituloSistema">
+      <property name="font">
+       <font>
+        <family>Segoe UI</family>
+        <pointsize>15</pointsize>
+        <bold>true</bold>
+       </font>
+      </property>
+      <property name="text">
+       <string>NutriCore - Gestion y Seguimiento Nutricional</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignCenter</set>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QLabel" name="lblLogo">
+      <property name="minimumSize">
+       <size>
+        <width>240</width>
+        <height>190</height>
+      </size>
+      </property>
+      <property name="maximumSize">
+       <size>
+        <width>16777215</width>
+        <height>220</height>
+       </size>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignCenter</set>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QGroupBox" name="grpResumenSesion">
+      <property name="title">
+       <string>Resumen de la persona en seguimiento</string>
+      </property>
+      <layout class="QGridLayout" name="disposicionResumen">
+       <property name="horizontalSpacing">
+        <number>16</number>
+       </property>
+       <property name="verticalSpacing">
+        <number>10</number>
+       </property>
+       <property name="leftMargin">
+        <number>16</number>
+       </property>
+       <property name="topMargin">
+        <number>16</number>
+       </property>
+       <property name="rightMargin">
+        <number>16</number>
+       </property>
+       <property name="bottomMargin">
+        <number>16</number>
+       </property>
+       <item row="0" column="0">
+        <widget class="QLabel" name="lblPersonaTitulo">
+         <property name="font">
+          <font>
+           <family>Segoe UI</family>
+           <pointsize>10</pointsize>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="text">
+          <string>Usuario activo:</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="1">
+        <widget class="QLabel" name="lblPersonaValor">
+         <property name="text">
+          <string>-</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="2">
+        <widget class="QLabel" name="lblObjetivoTitulo">
+         <property name="font">
+          <font>
+           <family>Segoe UI</family>
+           <pointsize>10</pointsize>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="text">
+          <string>Objetivo actual:</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="3">
+        <widget class="QLabel" name="lblObjetivoValor">
+         <property name="text">
+          <string>-</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="0">
+        <widget class="QLabel" name="lblTmbTitulo">
+         <property name="font">
+          <font>
+           <family>Segoe UI</family>
+           <pointsize>10</pointsize>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="text">
+          <string>Tasa metabolica basal:</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="1">
+        <widget class="QLabel" name="lblTmbValor">
+         <property name="text">
+          <string>-</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="2">
+        <widget class="QLabel" name="lblGetTitulo">
+         <property name="font">
+          <font>
+           <family>Segoe UI</family>
+           <pointsize>10</pointsize>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="text">
+          <string>Gasto energetico total:</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="3">
+        <widget class="QLabel" name="lblGetValor">
+         <property name="text">
+          <string>-</string>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="0">
+        <widget class="QLabel" name="lblMetaTitulo">
+         <property name="font">
+          <font>
+           <family>Segoe UI</family>
+           <pointsize>10</pointsize>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="text">
+          <string>Meta diaria:</string>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="1" colspan="3">
+        <widget class="QLabel" name="lblMetaValor">
+         <property name="text">
+          <string>-</string>
+         </property>
+        </widget>
+       </item>
+       <item row="3" column="0">
+        <widget class="QLabel" name="lblHoyTitulo">
+         <property name="font">
+          <font>
+           <family>Segoe UI</family>
+           <pointsize>10</pointsize>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="text">
+          <string>Consumo de hoy:</string>
+         </property>
+        </widget>
+       </item>
+       <item row="3" column="1" colspan="3">
+        <widget class="QLabel" name="lblHoyValor">
+         <property name="text">
+          <string>-</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QGroupBox" name="grpAccesosDirectos">
+      <property name="title">
+       <string>Modulos del sistema</string>
+      </property>
+      <layout class="QHBoxLayout" name="disposicionAccesos">
+       <property name="spacing">
+        <number>12</number>
+       </property>
+       <property name="leftMargin">
+        <number>14</number>
+       </property>
+       <property name="topMargin">
+        <number>14</number>
+       </property>
+       <property name="rightMargin">
+        <number>14</number>
+       </property>
+       <property name="bottomMargin">
+        <number>14</number>
+       </property>
+       <item>
+        <widget class="QPushButton" name="btnIrConsumo">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>42</height>
+          </size>
+         </property>
+         <property name="text">
+          <string>Registrar consumo diario</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnIrAlimentos">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>42</height>
+          </size>
+         </property>
+         <property name="text">
+          <string>Catalogo de alimentos</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnIrObjetivo">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>42</height>
+          </size>
+         </property>
+         <property name="text">
+          <string>Objetivos y evaluacion</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnIrReportes">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>42</height>
+          </size>
+         </property>
+         <property name="text">
+          <string>Reportes nutricionales</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="barraMenu">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>980</width>
+     <height>24</height>
+    </rect>
+   </property>
+   <widget class="QMenu" name="mnuArchivo">
+    <property name="title">
+     <string>Archivo</string>
+    </property>
+    <addaction name="actCambiarUsuario"/>
+    <addaction name="separator"/>
+    <addaction name="actSalir"/>
+   </widget>
+   <widget class="QMenu" name="mnuPerfil">
+    <property name="title">
+     <string>Perfil</string>
+    </property>
+    <addaction name="actMiPerfilObjetivo"/>
+   </widget>
+   <widget class="QMenu" name="mnuAlimentos">
+    <property name="title">
+     <string>Alimentos</string>
+    </property>
+    <addaction name="actRegistrarAlimento"/>
+    <addaction name="actListarAlimentos"/>
+   </widget>
+   <widget class="QMenu" name="mnuConsumo">
+    <property name="title">
+     <string>Consumo</string>
+    </property>
+    <addaction name="actRegistrarConsumo"/>
+   </widget>
+   <widget class="QMenu" name="mnuReportes">
+    <property name="title">
+     <string>Reportes</string>
+    </property>
+    <addaction name="actAbrirReportes"/>
+   </widget>
+   <widget class="QMenu" name="mnuAyuda">
+    <property name="title">
+     <string>Ayuda</string>
+    </property>
+    <addaction name="actAcercaDe"/>
+   </widget>
+   <addaction name="mnuArchivo"/>
+   <addaction name="mnuPerfil"/>
+   <addaction name="mnuAlimentos"/>
+   <addaction name="mnuConsumo"/>
+   <addaction name="mnuReportes"/>
+   <addaction name="mnuAyuda"/>
+  </widget>
+  <widget class="QStatusBar" name="barraEstado"/>
+  <widget class="QToolBar" name="tlbPrincipal">
+   <property name="windowTitle">
+    <string>Barra de herramientas</string>
+   </property>
+   <property name="movable">
+    <bool>false</bool>
+   </property>
+   <property name="toolButtonStyle">
+    <enum>Qt::ToolButtonTextUnderIcon</enum>
+   </property>
+   <attribute name="toolBarArea">
+    <enum>TopToolBarArea</enum>
+   </attribute>
+   <attribute name="toolBarBreak">
+    <bool>false</bool>
+   </attribute>
+   <addaction name="actRegistrarConsumo"/>
+   <addaction name="actListarAlimentos"/>
+   <addaction name="actMiPerfilObjetivo"/>
+   <addaction name="actAbrirReportes"/>
+   <addaction name="separator"/>
+   <addaction name="actAcercaDe"/>
+  </widget>
+  <action name="actCambiarUsuario">
+   <property name="text">
+    <string>Cerrar sesion / Cambiar usuario</string>
+   </property>
+   <property name="toolTip">
+    <string>Volver a la pantalla de inicio de sesion</string>
+   </property>
+  </action>
+  <action name="actSalir">
+   <property name="text">
+    <string>Salir</string>
+   </property>
+   <property name="toolTip">
+    <string>Salir del sistema NutriCore</string>
+   </property>
+  </action>
+  <action name="actMiPerfilObjetivo">
+   <property name="text">
+    <string>Objetivos</string>
+   </property>
+   <property name="toolTip">
+    <string>Configurar objetivo y evaluar cumplimiento nutricional</string>
+   </property>
+  </action>
+  <action name="actRegistrarAlimento">
+   <property name="text">
+    <string>Registrar alimento</string>
+   </property>
+   <property name="toolTip">
+    <string>Agregar un alimento natural o procesado</string>
+   </property>
+  </action>
+  <action name="actListarAlimentos">
+   <property name="text">
+    <string>Alimentos</string>
+   </property>
+   <property name="toolTip">
+    <string>Consultar y administrar el catalogo de alimentos</string>
+   </property>
+  </action>
+  <action name="actRegistrarConsumo">
+   <property name="text">
+    <string>Consumo diario</string>
+   </property>
+   <property name="toolTip">
+    <string>Registrar comidas y consultar historial diario</string>
+   </property>
+  </action>
+  <action name="actAbrirReportes">
+   <property name="text">
+    <string>Reportes</string>
+   </property>
+   <property name="toolTip">
+    <string>Generar reportes y analisis nutricionales</string>
+   </property>
+  </action>
+  <action name="actAcercaDe">
+   <property name="text">
+    <string>Acerca de</string>
+   </property>
+   <property name="toolTip">
+    <string>Mostrar informacion sobre el sistema NutriCore</string>
+   </property>
+  </action>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
