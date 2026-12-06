@@ -63,7 +63,7 @@ class ControladorPrincipal:
         except ErrorNutricore as error:
             mostrar_error(
                 None,
-                "Error critico de inicio",
+                "Error crítico de inicio",
                 f"No fue posible inicializar el almacenamiento de NutriCore:\n{error}",
             )
             return 1
@@ -71,7 +71,7 @@ class ControladorPrincipal:
         if self.sistema.advertencia_inicio:
             mostrar_advertencia(
                 None,
-                "Recuperacion de archivos",
+                "Recuperación de archivos",
                 self.sistema.advertencia_inicio,
             )
 
@@ -134,13 +134,13 @@ class ControladorPrincipal:
                 f"({estado_hoy})"
             )
         else:
-            texto_hoy = "Sin alimentos registrados el dia de hoy."
+            texto_hoy = "Sin alimentos registrados el día de hoy."
 
         self.vista_principal.mostrar_resumen(
-            texto_persona=f"{persona.nombre} (Cedula: {persona.cedula})",
+            texto_persona=f"{persona.nombre} (Cédula: {persona.cedula})",
             texto_objetivo=objetivo.nombre_objetivo(),
-            texto_tmb=f"{persona.calcular_tasa_metabolica_basal():.1f} kcal/dia",
-            texto_get=f"{persona.calcular_gasto_energetico_total():.1f} kcal/dia",
+            texto_tmb=f"{persona.calcular_tasa_metabolica_basal():.1f} kcal/día",
+            texto_get=f"{persona.calcular_gasto_energetico_total():.1f} kcal/día",
             texto_meta=(
                 f"{objetivo.calorias_objetivo:.1f} kcal | "
                 f"Prot: {objetivo.proteinas_objetivo:.1f} g | "
@@ -153,7 +153,7 @@ class ControladorPrincipal:
             self.vista_principal.actualizar_estado(mensaje_estado)
         else:
             self.vista_principal.actualizar_estado(
-                f"Sesion activa: {persona.nombre} ({persona.cedula})"
+                f"Sesión activa: {persona.nombre} ({persona.cedula})"
             )
 
     def _abrir_registro_alimento(self) -> None:
@@ -195,8 +195,8 @@ class ControladorPrincipal:
     def _cambiar_usuario(self) -> None:
         if not confirmar_accion(
             self.vista_principal,
-            "Cerrar sesion",
-            "Desea cerrar la sesion actual y volver al inicio de sesion?",
+            "Cerrar sesión",
+            "¿Desea cerrar la sesión actual y volver al inicio de sesión?",
         ):
             return
         self.sistema.cerrar_sesion()
@@ -208,7 +208,7 @@ class ControladorPrincipal:
         if confirmar_accion(
             self.vista_principal,
             "Salir de NutriCore",
-            "Esta seguro de que desea salir del sistema?",
+            "¿Está seguro de que desea salir del sistema?",
         ):
             if self.vista_principal is not None:
                 self.vista_principal.close()

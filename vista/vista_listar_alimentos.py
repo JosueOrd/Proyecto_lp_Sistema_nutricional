@@ -24,12 +24,12 @@ class VistaListarAlimentos(QDialog):
         configurar_tabla_basica(
             self.interfaz.tblAlimentos,
             [
-                "Codigo",
+                "Código",
                 "Nombre",
                 "Tipo",
-                "Porcion (g)",
-                "Calorias",
-                "Proteinas (g)",
+                "Porción (g)",
+                "Calorías",
+                "Proteínas (g)",
                 "Carbohidratos (g)",
                 "Grasas (g)",
             ],

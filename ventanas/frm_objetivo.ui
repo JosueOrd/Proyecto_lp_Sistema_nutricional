@@ -23,7 +23,7 @@
    </font>
   </property>
   <property name="windowTitle">
-   <string>NutriCore - Objetivo y Evaluacion Nutricional</string>
+   <string>NutriCore - Objetivo y Evaluación Nutricional</string>
   </property>
   <layout class="QVBoxLayout" name="disposicionPrincipal">
    <property name="spacing">
@@ -51,7 +51,7 @@
       </font>
      </property>
      <property name="text">
-      <string>Configuracion de Objetivo y Evaluacion</string>
+      <string>Configuración de Objetivo y Evaluación</string>
      </property>
      <property name="alignment">
       <set>Qt::AlignCenter</set>
@@ -87,7 +87,7 @@
       <item row="1" column="0">
        <widget class="QLabel" name="lblTmbTitulo">
         <property name="text">
-         <string>Tasa metabolica basal (TMB):</string>
+         <string>Tasa metabólica basal (TMB):</string>
         </property>
        </widget>
       </item>
@@ -101,7 +101,7 @@
       <item row="2" column="0">
        <widget class="QLabel" name="lblGetTitulo">
         <property name="text">
-         <string>Gasto energetico total (GET):</string>
+         <string>Gasto energético total (GET):</string>
         </property>
        </widget>
       </item>
@@ -118,7 +118,7 @@
    <item>
     <widget class="QGroupBox" name="grpConfiguracionObjetivo">
      <property name="title">
-      <string>Seleccion de objetivo nutricional</string>
+      <string>Selección de objetivo nutricional</string>
      </property>
      <layout class="QVBoxLayout" name="disposicionObjetivo">
       <property name="spacing">
@@ -129,7 +129,7 @@
         <item>
          <widget class="QRadioButton" name="rbtPerdidaPeso">
           <property name="text">
-           <string>Perdida de peso</string>
+           <string>Pérdida de peso</string>
           </property>
          </widget>
         </item>
@@ -222,7 +222,7 @@
    <item>
     <widget class="QGroupBox" name="grpEvaluacionFecha">
      <property name="title">
-      <string>Evaluacion de cumplimiento por fecha</string>
+      <string>Evaluación de cumplimiento por fecha</string>
      </property>
      <layout class="QVBoxLayout" name="disposicionEvaluacion">
       <item>
@@ -247,7 +247,7 @@
         <item>
          <widget class="QPushButton" name="btnEvaluarDia">
           <property name="text">
-           <string>Evaluar dia</string>
+           <string>Evaluar día</string>
           </property>
          </widget>
         </item>

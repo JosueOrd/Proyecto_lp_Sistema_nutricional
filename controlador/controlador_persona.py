@@ -43,7 +43,7 @@ class ControladorPersona:
     def actualizar_persona(self, cedula: str, datos: dict) -> Persona:
         persona = self._sistema.buscar_persona_por_cedula(cedula)
         if persona is None:
-            raise ErrorNutricore(f"No se encontro la persona con cedula {cedula}.")
+            raise ErrorNutricore(f"No se encontró la persona con cédula {cedula}.")
         nueva_contrasena = datos.get("contrasena", "")
         persona.actualizar_perfil(
             nombre=datos["nombre"],
@@ -123,7 +123,7 @@ class ControladorPersona:
             mostrar_advertencia(
                 padre,
                 "Persona no encontrada",
-                f"No existe una persona registrada con cedula {cedula}.",
+                f"No existe una persona registrada con cédula {cedula}.",
             )
             return False
 
@@ -137,7 +137,7 @@ class ControladorPersona:
                 mostrar_advertencia(
                     dialogo,
                     "Campos incompletos",
-                    "El nombre completo no puede quedar vacio.",
+                    "El nombre completo no puede quedar vacío.",
                 )
                 return
             try:
@@ -145,7 +145,7 @@ class ControladorPersona:
                 actualizada[0] = True
                 mostrar_informacion(
                     dialogo,
-                    "Actualizacion exitosa",
+                    "Actualización exitosa",
                     "Los datos de la persona fueron actualizados correctamente.",
                 )
                 dialogo.accept()
@@ -186,7 +186,7 @@ class ControladorPersona:
             if not cedula:
                 mostrar_advertencia(
                     dialogo,
-                    "Seleccion requerida",
+                    "Selección requerida",
                     "Debe seleccionar una persona de la tabla para modificar.",
                 )
                 return
@@ -200,14 +200,14 @@ class ControladorPersona:
             if not cedula:
                 mostrar_advertencia(
                     dialogo,
-                    "Seleccion requerida",
+                    "Selección requerida",
                     "Debe seleccionar una persona de la tabla para eliminar.",
                 )
                 return
             if not confirmar_accion(
                 dialogo,
-                "Confirmar eliminacion",
-                f"Esta seguro de eliminar a la persona con cedula {cedula}?",
+                "Confirmar eliminación",
+                f"¿Está seguro de eliminar a la persona con cédula {cedula}?",
             ):
                 return
             try:
@@ -215,7 +215,7 @@ class ControladorPersona:
                 recargar()
                 mostrar_informacion(
                     dialogo,
-                    "Eliminacion exitosa",
+                    "Eliminación exitosa",
                     "La persona fue eliminada del sistema.",
                 )
                 if al_cambiar_estado:
@@ -228,7 +228,7 @@ class ControladorPersona:
             if not cedula:
                 mostrar_advertencia(
                     dialogo,
-                    "Seleccion requerida",
+                    "Selección requerida",
                     "Debe seleccionar una persona de la tabla para activar su seguimiento.",
                 )
                 return

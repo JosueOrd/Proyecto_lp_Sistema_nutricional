@@ -20,15 +20,15 @@ class Alimento(ABC):
         nombre_limpio = " ".join(nombre.strip().split()) if isinstance(nombre, str) else ""
 
         if not codigo_limpio:
-            raise ErrorValidacion("Debe ingresar el codigo del alimento.")
+            raise ErrorValidacion("Debe ingresar el código del alimento.")
         if not nombre_limpio or len(nombre_limpio) < 2:
             raise ErrorValidacion("El nombre del alimento debe tener al menos 2 caracteres.")
         if porcion_referencia_gramos <= 0:
             raise ErrorValidacion(
-                "La porcion de referencia en gramos debe ser mayor que cero."
+                "La porción de referencia en gramos debe ser mayor que cero."
             )
         if not isinstance(aporte_base, ConsumoNutricional):
-            raise ErrorValidacion("El aporte base debe ser un ConsumoNutricional valido.")
+            raise ErrorValidacion("El aporte base debe ser un ConsumoNutricional válido.")
 
         self._codigo = codigo_limpio
         self._nombre = nombre_limpio
@@ -180,5 +180,5 @@ class AlimentoProcesado(Alimento):
         )
         return (
             f"Marca: {self._marca} | Sodio: {self._sodio_mg:.1f} mg | "
-            f"Azucares: {self._azucares_anadidos_gramos:.1f} g | Sellos: {sellos}"
+            f"Azúcares: {self._azucares_anadidos_gramos:.1f} g | Sellos: {sellos}"
         )

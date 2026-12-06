@@ -78,7 +78,9 @@ class VistaAlimento(QDialog):
             )
             self.interfaz.chkAltoSodio.setChecked("Alto en sodio" in sellos)
             self.interfaz.chkAltoGrasas.setChecked("Alto en grasas" in sellos)
-            self.interfaz.chkAltoCalorias.setChecked("Alto en calorias" in sellos)
+            self.interfaz.chkAltoCalorias.setChecked(
+                "Alto en calorías" in sellos or "Alto en calorias" in sellos
+            )
         self._actualizar_panel_tipo()
 
     def limpiar_campos(self) -> None:
@@ -109,7 +111,7 @@ class VistaAlimento(QDialog):
         if self.interfaz.chkAltoGrasas.isChecked():
             sellos.append("Alto en grasas")
         if self.interfaz.chkAltoCalorias.isChecked():
-            sellos.append("Alto en calorias")
+            sellos.append("Alto en calorías")
 
         return {
             "es_natural": self.interfaz.rbtNatural.isChecked(),

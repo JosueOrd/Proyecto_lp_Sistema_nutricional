@@ -61,7 +61,7 @@
    <item>
     <widget class="QGroupBox" name="grpParametros">
      <property name="title">
-      <string>Seleccion y criterios del reporte</string>
+      <string>Selección y criterios del reporte</string>
      </property>
      <layout class="QGridLayout" name="disposicionParametros">
       <property name="horizontalSpacing">
@@ -127,7 +127,7 @@
       <item row="2" column="0">
        <widget class="QLabel" name="lblUmbral">
         <property name="text">
-         <string>Umbral minimo:</string>
+         <string>Umbral mínimo:</string>
         </property>
        </widget>
       </item>

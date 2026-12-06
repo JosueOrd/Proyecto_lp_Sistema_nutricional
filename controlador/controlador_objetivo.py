@@ -42,7 +42,7 @@ class ControladorObjetivo:
         if persona is None:
             mostrar_advertencia(
                 padre,
-                "Sin sesion activa",
+                "Sin sesión activa",
                 "Debe seleccionar o autenticar una persona primero.",
             )
             return

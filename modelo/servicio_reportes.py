@@ -47,7 +47,7 @@ class ServicioReportes:
     ) -> list[Alimento]:
         """Reporte 1 (Filtro): alimentos con calorias base mayores o iguales al umbral."""
         if minimo_calorias < 0:
-            raise ErrorValidacion("El umbral minimo de calorias no puede ser negativo.")
+            raise ErrorValidacion("El umbral mínimo de calorías no puede ser negativo.")
 
         fuente = (
             list(catalogo_alimentos)
@@ -80,7 +80,7 @@ class ServicioReportes:
     ) -> list[RegistroDiario]:
         """Reporte 2 (Filtro): dias con baja ingesta proteica o incumplimiento de meta."""
         if minimo_proteina < 0:
-            raise ErrorValidacion("La proteina minima no puede ser negativa.")
+            raise ErrorValidacion("La proteína mínima no puede ser negativa.")
 
         def cumple_criterio_incumplimiento(registro: RegistroDiario) -> bool:
             total = registro.calcular_total_dia()
@@ -193,7 +193,7 @@ class ServicioReportes:
     ) -> list[tuple[Alimento, float]]:
         """Reporte 6 (Cruce de informacion): ranking de alimentos segun aporte por nutriente."""
         if cantidad_maxima <= 0:
-            raise ErrorValidacion("La cantidad maxima del ranking debe ser mayor que cero.")
+            raise ErrorValidacion("La cantidad máxima del ranking debe ser mayor que cero.")
 
         comidas = reduce(
             lambda acumulado, registro: acumulado + registro.comidas,

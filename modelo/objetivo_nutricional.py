@@ -106,7 +106,7 @@ class ObjetivoNutricional(ABC):
         """Evalua cumplimiento y detecta situaciones relevantes segun tolerancias."""
         if self._calorias_objetivo <= 0:
             raise ErrorValidacion(
-                "Las metas del objetivo aun no han sido calculadas."
+                "Las metas del objetivo aún no han sido calculadas."
             )
 
         porcentajes = self._calcular_porcentajes(consumo)
@@ -118,20 +118,20 @@ class ObjetivoNutricional(ABC):
         pct_grasas = porcentajes[Nutriente.GRASAS]
 
         if consumo.calorias == 0:
-            observaciones.append("No se registraron alimentos consumidos en el dia.")
+            observaciones.append("No se registraron alimentos consumidos en el día.")
         else:
             if pct_cal < min_cal_pct:
                 observaciones.append(
-                    f"Ingesta calorica por debajo del minimo recomendado ({pct_cal:.1f}%)."
+                    f"Ingesta calórica por debajo del mínimo recomendado ({pct_cal:.1f}%)."
                 )
             elif pct_cal > max_cal_pct:
                 observaciones.append(
-                    f"Exceso calorico respecto a la meta diaria ({pct_cal:.1f}%)."
+                    f"Exceso calórico respecto a la meta diaria ({pct_cal:.1f}%)."
                 )
 
             if pct_prot < min_prot_pct:
                 observaciones.append(
-                    f"Aporte insuficiente de proteinas ({pct_prot:.1f}% de la meta)."
+                    f"Aporte insuficiente de proteínas ({pct_prot:.1f}% de la meta)."
                 )
 
             if pct_carb > 120.0:
@@ -178,7 +178,7 @@ class PerdidaPeso(ObjetivoNutricional):
         super().__init__()
         if not (100.0 <= deficit_calorico_diario <= 1000.0):
             raise ErrorValidacion(
-                "El deficit calorico diario debe estar entre 100 y 1000 kcal."
+                "El déficit calórico diario debe estar entre 100 y 1000 kcal."
             )
         self._deficit_calorico_diario = round(float(deficit_calorico_diario), 2)
 
@@ -187,11 +187,11 @@ class PerdidaPeso(ObjetivoNutricional):
         return self._deficit_calorico_diario
 
     def nombre_objetivo(self) -> str:
-        return f"Perdida de peso (-{self._deficit_calorico_diario:.0f} kcal)"
+        return f"Pérdida de peso (-{self._deficit_calorico_diario:.0f} kcal)"
 
     def calcular_metas(self, gasto_energetico: float) -> None:
         if gasto_energetico <= 0:
-            raise ErrorValidacion("El gasto energetico debe ser mayor que cero.")
+            raise ErrorValidacion("El gasto energético debe ser mayor que cero.")
         calorias_meta = gasto_energetico - self._deficit_calorico_diario
         self._asignar_metas_desde_distribucion(calorias_meta, 0.30, 0.40, 0.30)
 
@@ -201,7 +201,7 @@ class PerdidaPeso(ObjetivoNutricional):
             min_cal_pct=85.0,
             max_cal_pct=105.0,
             min_prot_pct=90.0,
-            mensaje_exito="Cumplio el deficit calorico y proteina objetivo para perdida de peso.",
+            mensaje_exito="Cumplió el déficit calórico y proteína objetivo para pérdida de peso.",
         )
 
 
@@ -212,7 +212,7 @@ class GananciaMasa(ObjetivoNutricional):
         super().__init__()
         if not (100.0 <= superavit_calorico_diario <= 1000.0):
             raise ErrorValidacion(
-                "El superavit calorico diario debe estar entre 100 y 1000 kcal."
+                "El superávit calórico diario debe estar entre 100 y 1000 kcal."
             )
         self._superavit_calorico_diario = round(float(superavit_calorico_diario), 2)
 
@@ -225,7 +225,7 @@ class GananciaMasa(ObjetivoNutricional):
 
     def calcular_metas(self, gasto_energetico: float) -> None:
         if gasto_energetico <= 0:
-            raise ErrorValidacion("El gasto energetico debe ser mayor que cero.")
+            raise ErrorValidacion("El gasto energético debe ser mayor que cero.")
         calorias_meta = gasto_energetico + self._superavit_calorico_diario
         self._asignar_metas_desde_distribucion(calorias_meta, 0.28, 0.47, 0.25)
 
@@ -235,7 +235,7 @@ class GananciaMasa(ObjetivoNutricional):
             min_cal_pct=95.0,
             max_cal_pct=115.0,
             min_prot_pct=90.0,
-            mensaje_exito="Cumplio el superavit calorico y aporte proteico para ganancia de masa.",
+            mensaje_exito="Cumplió el superávit calórico y aporte proteico para ganancia de masa.",
         )
 
 
@@ -247,7 +247,7 @@ class Mantenimiento(ObjetivoNutricional):
 
     def calcular_metas(self, gasto_energetico: float) -> None:
         if gasto_energetico <= 0:
-            raise ErrorValidacion("El gasto energetico debe ser mayor que cero.")
+            raise ErrorValidacion("El gasto energético debe ser mayor que cero.")
         self._asignar_metas_desde_distribucion(gasto_energetico, 0.25, 0.45, 0.30)
 
     def evaluar_cumplimiento(self, consumo: ConsumoNutricional) -> EvaluacionObjetivo:
@@ -256,5 +256,5 @@ class Mantenimiento(ObjetivoNutricional):
             min_cal_pct=90.0,
             max_cal_pct=110.0,
             min_prot_pct=85.0,
-            mensaje_exito="Cumplio el balance calorico y de macronutrientes de mantenimiento.",
+            mensaje_exito="Cumplió el balance calórico y de macronutrientes de mantenimiento.",
         )

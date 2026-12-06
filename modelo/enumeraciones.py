@@ -24,8 +24,8 @@ class TipoComida(Enum):
 class Nutriente(Enum):
     """Nutrientes principales evaluados en cada alimento y consumo."""
 
-    CALORIAS = "Calorias"
-    PROTEINAS = "Proteinas"
+    CALORIAS = "Calorías"
+    PROTEINAS = "Proteínas"
     CARBOHIDRATOS = "Carbohidratos"
     GRASAS = "Grasas"
 
@@ -54,10 +54,10 @@ class RolUsuario(Enum):
 class NivelActividad(Enum):
     """Niveles de actividad fisica con su factor multiplicador."""
 
-    SEDENTARIO = ("Sedentario (poco o ningun ejercicio)", 1.2)
-    LIGERO = ("Ligero (1 a 3 dias por semana)", 1.375)
-    MODERADO = ("Moderado (3 a 5 dias por semana)", 1.55)
-    ACTIVO = ("Activo (6 a 7 dias por semana)", 1.725)
+    SEDENTARIO = ("Sedentario (poco o ningún ejercicio)", 1.2)
+    LIGERO = ("Ligero (1 a 3 días por semana)", 1.375)
+    MODERADO = ("Moderado (3 a 5 días por semana)", 1.55)
+    ACTIVO = ("Activo (6 a 7 días por semana)", 1.725)
     MUY_ACTIVO = ("Muy activo (entrenamiento intenso)", 1.9)
 
     @property

@@ -73,7 +73,7 @@
      <item>
       <widget class="QLineEdit" name="txtBuscar">
        <property name="placeholderText">
-        <string>Filtrar por cedula o nombre</string>
+        <string>Filtrar por cédula o nombre</string>
        </property>
       </widget>
      </item>

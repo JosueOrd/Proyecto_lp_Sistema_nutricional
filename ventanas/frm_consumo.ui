@@ -51,7 +51,7 @@
       </font>
      </property>
      <property name="text">
-      <string>Registro Diario de Alimentacion</string>
+      <string>Registro Diario de Alimentación</string>
      </property>
      <property name="alignment">
       <set>Qt::AlignCenter</set>
@@ -121,7 +121,7 @@
       <item>
        <widget class="QLabel" name="lblPesoDia">
         <property name="text">
-         <string>Peso del dia (kg):</string>
+         <string>Peso del día (kg):</string>
         </property>
        </widget>
       </item>
@@ -263,7 +263,7 @@
           <item>
            <widget class="QPushButton" name="btnEliminarDia">
             <property name="text">
-             <string>Eliminar dia completo</string>
+             <string>Eliminar día completo</string>
             </property>
            </widget>
           </item>
@@ -281,7 +281,7 @@
         </size>
        </property>
        <property name="title">
-        <string>Historial de dias registrados</string>
+        <string>Historial de días registrados</string>
        </property>
        <layout class="QVBoxLayout" name="disposicionHistorial">
         <item>
@@ -308,7 +308,7 @@
    <item>
     <widget class="QGroupBox" name="grpResumenEvaluacion">
      <property name="title">
-      <string>Totales del dia y evaluacion nutricional</string>
+      <string>Totales del día y evaluación nutricional</string>
      </property>
      <layout class="QVBoxLayout" name="disposicionEvaluacion">
       <item>
@@ -321,7 +321,7 @@
          </font>
         </property>
         <property name="text">
-         <string>Totales: 0 kcal | Proteinas: 0 g | Carbohidratos: 0 g | Grasas: 0 g</string>
+         <string>Totales: 0 kcal | Proteínas: 0 g | Carbohidratos: 0 g | Grasas: 0 g</string>
         </property>
        </widget>
       </item>

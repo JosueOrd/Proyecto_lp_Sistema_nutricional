@@ -61,7 +61,7 @@ class ConsumoNutricional:
     def multiplicar_por(self, factor: float) -> "ConsumoNutricional":
         """Retorna un nuevo ConsumoNutricional escalado por el factor indicado."""
         if factor < 0:
-            raise ErrorValidacion("El factor de multiplicacion no puede ser negativo.")
+            raise ErrorValidacion("El factor de multiplicación no puede ser negativo.")
         return ConsumoNutricional(
             calorias=self._calorias * factor,
             proteinas=self._proteinas * factor,

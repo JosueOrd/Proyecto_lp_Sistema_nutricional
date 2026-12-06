@@ -157,7 +157,7 @@
           </font>
          </property>
          <property name="text">
-          <string>Tasa metabolica basal:</string>
+          <string>Tasa metabólica basal:</string>
          </property>
         </widget>
        </item>
@@ -178,7 +178,7 @@
           </font>
          </property>
          <property name="text">
-          <string>Gasto energetico total:</string>
+          <string>Gasto energético total:</string>
          </property>
         </widget>
        </item>
@@ -277,7 +277,7 @@
           </size>
          </property>
          <property name="text">
-          <string>Catalogo de alimentos</string>
+          <string>Catálogo de alimentos</string>
          </property>
         </widget>
        </item>
@@ -290,7 +290,7 @@
           </size>
          </property>
          <property name="text">
-          <string>Objetivos y evaluacion</string>
+          <string>Objetivos y evaluación</string>
          </property>
         </widget>
        </item>
@@ -393,10 +393,10 @@
   </widget>
   <action name="actCambiarUsuario">
    <property name="text">
-    <string>Cerrar sesion / Cambiar usuario</string>
+    <string>Cerrar sesión / Cambiar usuario</string>
    </property>
    <property name="toolTip">
-    <string>Volver a la pantalla de inicio de sesion</string>
+    <string>Volver a la pantalla de inicio de sesión</string>
    </property>
   </action>
   <action name="actSalir">
@@ -428,7 +428,7 @@
     <string>Alimentos</string>
    </property>
    <property name="toolTip">
-    <string>Consultar y administrar el catalogo de alimentos</string>
+    <string>Consultar y administrar el catálogo de alimentos</string>
    </property>
   </action>
   <action name="actRegistrarConsumo">
@@ -452,7 +452,7 @@
     <string>Acerca de</string>
    </property>
    <property name="toolTip">
-    <string>Mostrar informacion sobre el sistema NutriCore</string>
+    <string>Mostrar información sobre el sistema NutriCore</string>
    </property>
   </action>
  </widget>

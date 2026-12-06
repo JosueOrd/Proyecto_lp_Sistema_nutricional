@@ -92,10 +92,10 @@ class Ui_frmListarAlimentos(object):
 
     def retranslateUi(self, frmListarAlimentos):
         _translate = QtCore.QCoreApplication.translate
-        frmListarAlimentos.setWindowTitle(_translate("frmListarAlimentos", "NutriCore - Catalogo de Alimentos"))
-        self.lblTitulo.setText(_translate("frmListarAlimentos", "Catalogo de Alimentos"))
+        frmListarAlimentos.setWindowTitle(_translate("frmListarAlimentos", "NutriCore - Catálogo de Alimentos"))
+        self.lblTitulo.setText(_translate("frmListarAlimentos", "Catálogo de Alimentos"))
         self.lblBuscar.setText(_translate("frmListarAlimentos", "Buscar:"))
-        self.txtBuscar.setPlaceholderText(_translate("frmListarAlimentos", "Filtrar por codigo o nombre"))
+        self.txtBuscar.setPlaceholderText(_translate("frmListarAlimentos", "Filtrar por código o nombre"))
         self.lblTipoFiltro.setText(_translate("frmListarAlimentos", "Tipo:"))
         self.cmbTipoFiltro.setItemText(0, _translate("frmListarAlimentos", "Todos"))
         self.cmbTipoFiltro.setItemText(1, _translate("frmListarAlimentos", "Natural"))

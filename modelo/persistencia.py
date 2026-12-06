@@ -95,7 +95,7 @@ class GestorPersistenciaArchivos(InterfazPersistencia):
         try:
             if ruta.stat().st_size == 0:
                 raise ErrorPersistencia(
-                    f"El archivo de {descripcion} ('{ruta.name}') esta vacio."
+                    f"El archivo de {descripcion} ('{ruta.name}') está vacío."
                 )
             with open(ruta, "rb") as archivo:
                 datos = pickle.load(archivo)
@@ -111,12 +111,12 @@ class GestorPersistenciaArchivos(InterfazPersistencia):
             OSError,
         ) as error:
             raise ErrorPersistencia(
-                f"El archivo de {descripcion} ('{ruta.name}') esta corrupto o no se pudo leer: {error}"
+                f"El archivo de {descripcion} ('{ruta.name}') está corrupto o no se pudo leer: {error}"
             ) from error
 
         if not isinstance(datos, tipo_esperado):
             raise ErrorPersistencia(
-                f"El archivo de {descripcion} ('{ruta.name}') contiene un formato invalido."
+                f"El archivo de {descripcion} ('{ruta.name}') contiene un formato inválido."
             )
         return datos
 
@@ -136,8 +136,8 @@ class GestorPersistenciaArchivos(InterfazPersistencia):
         self._escribir_pickle(
             self._ruta_configuracion,
             dict(configuracion),
-            "la configuracion",
+            "la configuración",
         )
 
     def cargar_configuracion(self) -> dict[str, Any] | None:
-        return self._leer_pickle(self._ruta_configuracion, dict, "configuracion")
+        return self._leer_pickle(self._ruta_configuracion, dict, "configuración")

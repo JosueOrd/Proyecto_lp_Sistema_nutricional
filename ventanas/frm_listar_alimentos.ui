@@ -23,7 +23,7 @@
    </font>
   </property>
   <property name="windowTitle">
-   <string>NutriCore - Catalogo de Alimentos</string>
+   <string>NutriCore - Catálogo de Alimentos</string>
   </property>
   <layout class="QVBoxLayout" name="disposicionPrincipal">
    <property name="spacing">
@@ -51,7 +51,7 @@
       </font>
      </property>
      <property name="text">
-      <string>Catalogo de Alimentos</string>
+      <string>Catálogo de Alimentos</string>
      </property>
      <property name="alignment">
       <set>Qt::AlignCenter</set>
@@ -73,7 +73,7 @@
      <item>
       <widget class="QLineEdit" name="txtBuscar">
        <property name="placeholderText">
-        <string>Filtrar por codigo o nombre</string>
+        <string>Filtrar por código o nombre</string>
        </property>
       </widget>
      </item>

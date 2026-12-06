@@ -35,7 +35,7 @@ class ControladorConsumo:
     ) -> RegistroDiario:
         alimento = self._sistema.buscar_alimento_por_codigo(codigo_alimento)
         if alimento is None:
-            raise ErrorNutricore("El alimento seleccionado no existe en el catalogo.")
+            raise ErrorNutricore("El alimento seleccionado no existe en el catálogo.")
 
         registro = persona.buscar_registro_por_fecha(fecha)
         if registro is None:
@@ -105,14 +105,14 @@ class ControladorConsumo:
         if persona is None:
             mostrar_advertencia(
                 padre,
-                "Sin sesion activa",
+                "Sin sesión activa",
                 "Debe seleccionar o autenticar una persona primero.",
             )
             return
 
         dialogo = VistaConsumo(padre)
         dialogo.interfaz.lblPersonaNombre.setText(
-            f"{persona.nombre} (Cedula: {persona.cedula})"
+            f"{persona.nombre} (Cédula: {persona.cedula})"
         )
         dialogo.cargar_catalogo_alimentos(self._sistema.obtener_alimentos())
 
@@ -137,20 +137,20 @@ class ControladorConsumo:
             )
             if total is not None:
                 dialogo.interfaz.lblTotalesDia.setText(
-                    f"Totales del dia: {total.calorias:.1f} kcal | "
-                    f"Proteinas: {total.proteinas:.1f} g | "
+                    f"Totales del día: {total.calorias:.1f} kcal | "
+                    f"Proteínas: {total.proteinas:.1f} g | "
                     f"Carbohidratos: {total.carbohidratos:.1f} g | "
                     f"Grasas: {total.grasas:.1f} g"
                 )
             else:
                 dialogo.interfaz.lblTotalesDia.setText(
-                    "Totales del dia: 0.0 kcal | Proteinas: 0.0 g | "
+                    "Totales del día: 0.0 kcal | Proteínas: 0.0 g | "
                     "Carbohidratos: 0.0 g | Grasas: 0.0 g"
                 )
 
             evaluacion = persona.evaluar_dia(fecha)
             estado = "Meta cumplida" if evaluacion.cumplido else "Meta pendiente"
-            resumen_obs = [f"Evaluacion ({estado}):"]
+            resumen_obs = [f"Evaluación ({estado}):"]
             for obs in evaluacion.observaciones:
                 resumen_obs.append(f"  - {obs}")
             dialogo.interfaz.txaObservaciones.setPlainText("\n".join(resumen_obs))
@@ -160,8 +160,8 @@ class ControladorConsumo:
             if not codigo_alimento:
                 mostrar_advertencia(
                     dialogo,
-                    "Catalogo vacio",
-                    "Debe registrar al menos un alimento en el catalogo.",
+                    "Catálogo vacío",
+                    "Debe registrar al menos un alimento en el catálogo.",
                 )
                 return
             tipo_comida = dialogo.interfaz.cmbTipoComida.currentData()
@@ -212,7 +212,7 @@ class ControladorConsumo:
             if seleccion is None:
                 mostrar_advertencia(
                     dialogo,
-                    "Seleccion requerida",
+                    "Selección requerida",
                     "Seleccione un alimento en la tabla de consumo para modificar sus gramos.",
                 )
                 return
@@ -247,7 +247,7 @@ class ControladorConsumo:
             if seleccion is None:
                 mostrar_advertencia(
                     dialogo,
-                    "Seleccion requerida",
+                    "Selección requerida",
                     "Seleccione un alimento de la tabla para quitarlo del registro.",
                 )
                 return
@@ -255,7 +255,7 @@ class ControladorConsumo:
             if not confirmar_accion(
                 dialogo,
                 "Confirmar",
-                "Desea quitar este alimento del consumo del dia?",
+                "¿Desea quitar este alimento del consumo del día?",
             ):
                 return
             try:
@@ -276,7 +276,7 @@ class ControladorConsumo:
             if not confirmar_accion(
                 dialogo,
                 "Eliminar registro completo",
-                f"Desea eliminar todo el registro del dia {fecha.strftime('%d/%m/%Y')}?",
+                f"¿Desea eliminar todo el registro del día {fecha.strftime('%d/%m/%Y')}?",
             ):
                 return
             try:

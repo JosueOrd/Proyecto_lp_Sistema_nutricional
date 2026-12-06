@@ -14,7 +14,7 @@ class ItemConsumo:
 
     def __init__(self, alimento: Alimento, cantidad_gramos: float) -> None:
         if not isinstance(alimento, Alimento):
-            raise ErrorValidacion("Debe seleccionar un alimento valido.")
+            raise ErrorValidacion("Debe seleccionar un alimento válido.")
         if cantidad_gramos <= 0:
             raise ErrorValidacion("La cantidad en gramos debe ser mayor que cero.")
 
@@ -51,9 +51,9 @@ class Comida:
     ) -> None:
         codigo_limpio = codigo.strip() if isinstance(codigo, str) else ""
         if not codigo_limpio:
-            raise ErrorValidacion("La comida requiere un codigo identificador.")
+            raise ErrorValidacion("La comida requiere un código identificador.")
         if not isinstance(tipo, TipoComida):
-            raise ErrorValidacion("Debe indicar un tipo de comida valido.")
+            raise ErrorValidacion("Debe indicar un tipo de comida válido.")
 
         self._codigo = codigo_limpio
         self._tipo = tipo
@@ -74,7 +74,7 @@ class Comida:
     def agregar_item(self, elemento: ItemConsumo) -> None:
         """Agrega un elemento de consumo; si el alimento ya existe, suma los gramos."""
         if not isinstance(elemento, ItemConsumo):
-            raise ErrorValidacion("Elemento de consumo invalido.")
+            raise ErrorValidacion("Elemento de consumo inválido.")
 
         for existente in self._items:
             if existente.alimento.codigo == elemento.alimento.codigo:
@@ -91,7 +91,7 @@ class Comida:
                 existente.cantidad_gramos = cantidad_gramos
                 return
         raise ErrorValidacion(
-            f"No se encontro el alimento {codigo_alimento} en esta comida."
+            f"No se encontró el alimento {codigo_alimento} en esta comida."
         )
 
     def eliminar_item(self, codigo_alimento: str) -> None:
@@ -102,7 +102,7 @@ class Comida:
         )
         if len(self._items) == cantidad_previa:
             raise ErrorValidacion(
-                f"No se encontro el alimento {codigo_alimento} para eliminar."
+                f"No se encontró el alimento {codigo_alimento} para eliminar."
             )
 
     def calcular_total_comida(self) -> ConsumoNutricional:
@@ -127,9 +127,9 @@ class RegistroDiario:
     ) -> None:
         codigo_limpio = codigo.strip() if isinstance(codigo, str) else ""
         if not codigo_limpio:
-            raise ErrorValidacion("El registro diario requiere un codigo valido.")
+            raise ErrorValidacion("El registro diario requiere un código válido.")
         if not isinstance(fecha, date):
-            raise ErrorValidacion("La fecha del registro debe ser valida.")
+            raise ErrorValidacion("La fecha del registro debe ser válida.")
         if peso_registrado_kg <= 0:
             raise ErrorValidacion("El peso registrado debe ser mayor que cero.")
 
@@ -168,7 +168,7 @@ class RegistroDiario:
     def agregar_comida(self, comida: Comida) -> None:
         """Agrega o fusiona una comida en el registro del dia."""
         if not isinstance(comida, Comida):
-            raise ErrorValidacion("Debe proporcionar una comida valida.")
+            raise ErrorValidacion("Debe proporcionar una comida válida.")
         existente = self.obtener_comida_por_tipo(comida.tipo)
         if existente is not None:
             for elemento in comida.items:
@@ -182,7 +182,7 @@ class RegistroDiario:
             if comida.codigo == comida_actualizada.codigo:
                 self._comidas[indice] = comida_actualizada
                 return
-        raise ErrorValidacion("No se encontro la comida a actualizar en el registro.")
+        raise ErrorValidacion("No se encontró la comida a actualizar en el registro.")
 
     def eliminar_comida(self, codigo_comida: str) -> None:
         """Elimina una comida del registro diario."""
@@ -191,7 +191,7 @@ class RegistroDiario:
             filter(lambda comida: comida.codigo != codigo_comida, self._comidas)
         )
         if len(self._comidas) == cantidad_previa:
-            raise ErrorValidacion("No se encontro la comida solicitada.")
+            raise ErrorValidacion("No se encontró la comida solicitada.")
 
     def limpiar_comidas_vacias(self) -> None:
         """Depura comidas que quedaron sin elementos."""

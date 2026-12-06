@@ -50,21 +50,21 @@ class VistaObjetivo(QDialog):
         usa_ajuste = not self.interfaz.rbtMantenimiento.isChecked()
         self.interfaz.dspnAjusteCalorico.setEnabled(usa_ajuste)
         if self.interfaz.rbtPerdidaPeso.isChecked():
-            self.interfaz.lblAjusteCalorico.setText("Deficit calorico diario (kcal):")
+            self.interfaz.lblAjusteCalorico.setText("Déficit calórico diario (kcal):")
         elif self.interfaz.rbtGananciaMasa.isChecked():
-            self.interfaz.lblAjusteCalorico.setText("Superavit calorico diario (kcal):")
+            self.interfaz.lblAjusteCalorico.setText("Superávit calórico diario (kcal):")
         else:
-            self.interfaz.lblAjusteCalorico.setText("Ajuste calorico (no aplica):")
+            self.interfaz.lblAjusteCalorico.setText("Ajuste calórico (no aplica):")
 
     def cargar_persona(self, persona: Persona) -> None:
         self.interfaz.lblPersonaValor.setText(
-            f"{persona.nombre} (Cedula: {persona.cedula})"
+            f"{persona.nombre} (Cédula: {persona.cedula})"
         )
         self.interfaz.lblTmbValor.setText(
-            f"{persona.calcular_tasa_metabolica_basal():.2f} kcal/dia"
+            f"{persona.calcular_tasa_metabolica_basal():.2f} kcal/día"
         )
         self.interfaz.lblGetValor.setText(
-            f"{persona.calcular_gasto_energetico_total():.2f} kcal/dia"
+            f"{persona.calcular_gasto_energetico_total():.2f} kcal/día"
         )
 
         objetivo = persona.objetivo
@@ -81,7 +81,7 @@ class VistaObjetivo(QDialog):
         self._actualizar_estado_ajuste()
         self.interfaz.lblMetasCalculadas.setText(
             f"Metas diarias: {objetivo.calorias_objetivo:.1f} kcal | "
-            f"Proteinas: {objetivo.proteinas_objetivo:.1f} g | "
+            f"Proteínas: {objetivo.proteinas_objetivo:.1f} g | "
             f"Carbohidratos: {objetivo.carbohidratos_objetivo:.1f} g | "
             f"Grasas: {objetivo.grasas_objetivo:.1f} g"
         )

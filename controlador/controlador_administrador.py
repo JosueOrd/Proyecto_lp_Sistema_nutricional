@@ -87,7 +87,7 @@ class ControladorAdministrador:
             return
 
         self.vista_admin.interfaz.lblAdminActivo.setText(
-            f"Administrador en sesion: {admin.nombre} (Cedula: {admin.cedula})"
+            f"Administrador en sesión: {admin.nombre} (Cédula: {admin.cedula})"
         )
         todas_personas = self._sistema.obtener_personas()
         catalogo = self._sistema.obtener_alimentos()
@@ -109,7 +109,7 @@ class ControladorAdministrador:
         if self.vista_admin is None:
             return
         self.vista_admin.interfaz.txtBuscar.clear()
-        self.actualizar_vista("Filtro de busqueda restablecido.")
+        self.actualizar_vista("Filtro de búsqueda restablecido.")
 
     def _refrescar_reporte_manual(self) -> None:
         self.actualizar_vista("Reportes generales actualizados.")
@@ -128,7 +128,7 @@ class ControladorAdministrador:
         if not cedula:
             mostrar_advertencia(
                 self.vista_admin,
-                "Seleccion requerida",
+                "Selección requerida",
                 "Debe seleccionar un usuario de la tabla para modificar.",
             )
             return
@@ -142,14 +142,14 @@ class ControladorAdministrador:
         if not cedula:
             mostrar_advertencia(
                 self.vista_admin,
-                "Seleccion requerida",
+                "Selección requerida",
                 "Debe seleccionar un usuario de la tabla para eliminar.",
             )
             return
         if not confirmar_accion(
             self.vista_admin,
-            "Confirmar eliminacion",
-            f"Esta seguro de eliminar permanentemente la cuenta con cedula {cedula}?",
+            "Confirmar eliminación",
+            f"¿Está seguro de eliminar permanentemente la cuenta con cédula {cedula}?",
         ):
             return
         try:
@@ -157,7 +157,7 @@ class ControladorAdministrador:
             self.actualizar_vista(f"Usuario {cedula} eliminado del sistema.")
             mostrar_informacion(
                 self.vista_admin,
-                "Eliminacion exitosa",
+                "Eliminación exitosa",
                 "La cuenta fue eliminada correctamente.",
             )
         except ErrorNutricore as error:
@@ -179,8 +179,8 @@ class ControladorAdministrador:
     def _cambiar_cuenta(self) -> None:
         if not confirmar_accion(
             self.vista_admin,
-            "Cerrar sesion",
-            "Desea cerrar la sesion de administrador y volver al inicio de sesion?",
+            "Cerrar sesión",
+            "¿Desea cerrar la sesión de administrador y volver al inicio de sesión?",
         ):
             return
         self._sistema.cerrar_sesion()
@@ -193,7 +193,7 @@ class ControladorAdministrador:
         if confirmar_accion(
             self.vista_admin,
             "Salir de NutriCore",
-            "Esta seguro de que desea salir del sistema?",
+            "¿Está seguro de que desea salir del sistema?",
         ):
             if self.vista_admin is not None:
                 self.vista_admin.close()

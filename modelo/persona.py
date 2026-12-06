@@ -160,7 +160,7 @@ class Persona:
         """Valida y almacena la contrasena en formato cifrado."""
         if not isinstance(contrasena_plana, str) or len(contrasena_plana.strip()) < 4:
             raise ErrorValidacion(
-                "La contraseña debe tener al menos 4 caracteres sin espacios vacios."
+                "La contraseña debe tener al menos 4 caracteres sin espacios vacíos."
             )
         self._contrasena_cifrada = cifrar_contrasena(contrasena_plana)
 
@@ -176,7 +176,7 @@ class Persona:
             )
         if nueva_contrasena.strip() == self._cedula:
             raise ErrorValidacion(
-                "La nueva contraseña debe ser diferente a su numero de cedula."
+                "La nueva contraseña debe ser diferente a su número de cédula."
             )
         self.definir_contrasena(nueva_contrasena)
         self._requiere_cambio_contrasena = False
@@ -194,7 +194,7 @@ class Persona:
         )
         if not es_admin_principal and not validar_cedula(self._cedula):
             raise ErrorValidacion(
-                "La cedula ingresada no corresponde a una cedula valida."
+                "La cédula ingresada no corresponde a una cédula ecuatoriana válida."
             )
         if not self._nombre or len(self._nombre) < 3:
             raise ErrorValidacion("El nombre debe tener al menos 3 caracteres.")
@@ -282,7 +282,7 @@ class Persona:
     def asignar_objetivo(self, objetivo: ObjetivoNutricional) -> None:
         """Asigna un objetivo nutricional y calcula sus metas automaticamente."""
         if not isinstance(objetivo, ObjetivoNutricional):
-            raise ErrorValidacion("Debe proporcionar un objetivo nutricional valido.")
+            raise ErrorValidacion("Debe proporcionar un objetivo nutricional válido.")
         objetivo.calcular_metas(self.calcular_gasto_energetico_total())
         self._objetivo = objetivo
 
@@ -296,7 +296,7 @@ class Persona:
     def agregar_registro_diario(self, registro: RegistroDiario) -> None:
         """Agrega un nuevo registro diario validando que no exista otra entrada en la misma fecha."""
         if not isinstance(registro, RegistroDiario):
-            raise ErrorValidacion("Debe proporcionar un registro diario valido.")
+            raise ErrorValidacion("Debe proporcionar un registro diario válido.")
         if self.buscar_registro_por_fecha(registro.fecha) is not None:
             raise ErrorValidacion(
                 f"Ya existe un registro para la fecha {registro.fecha.strftime('%d/%m/%Y')}."
@@ -312,7 +312,7 @@ class Persona:
             ):
                 self._historial_registros[indice] = registro_actualizado
                 return
-        raise ErrorValidacion("No se encontro el registro diario a actualizar.")
+        raise ErrorValidacion("No se encontró el registro diario a actualizar.")
 
     def eliminar_registro_diario(self, codigo_registro: str) -> None:
         """Elimina un registro diario del historial por su codigo."""
@@ -324,7 +324,7 @@ class Persona:
             )
         )
         if len(self._historial_registros) == cantidad_previa:
-            raise ErrorValidacion("No se encontro el registro diario a eliminar.")
+            raise ErrorValidacion("No se encontró el registro diario a eliminar.")
 
     def obtener_historial_registros(self) -> list[RegistroDiario]:
         """Devuelve el historial ordenado cronologicamente de mas reciente a mas antiguo."""

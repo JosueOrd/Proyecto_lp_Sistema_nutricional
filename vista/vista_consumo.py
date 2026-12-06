@@ -44,18 +44,18 @@ class VistaConsumo(QDialog):
             self.interfaz.tblDetalleComida,
             [
                 "Momento",
-                "Codigo",
+                "Código",
                 "Alimento",
                 "Gramos",
-                "Calorias",
-                "Proteinas",
+                "Calorías",
+                "Proteínas",
                 "Carbohidratos",
                 "Grasas",
             ],
         )
         configurar_tabla_basica(
             self.interfaz.tblHistorialDias,
-            ["Fecha", "Peso (kg)", "Calorias", "Estado"],
+            ["Fecha", "Peso (kg)", "Calorías", "Estado"],
         )
         self.interfaz.btnAgregarItem.setIcon(cargar_icono(IMAGENES_SISTEMA["registrar"]))
 

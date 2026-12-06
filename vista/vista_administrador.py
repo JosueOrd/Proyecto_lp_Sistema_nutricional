@@ -25,20 +25,20 @@ class VistaAdministrador(QMainWindow):
         configurar_tabla_basica(
             self.interfaz.tblUsuarios,
             [
-                "Cedula",
+                "Cédula",
                 "Nombre",
                 "Rol",
                 "Edad",
                 "Sexo",
                 "Objetivo",
-                "Dias reg.",
-                "Dias cumpl.",
+                "Días reg.",
+                "Días cumpl.",
                 "Prom. kcal",
-                "Ultimo peso (kg)",
+                "Último peso (kg)",
             ],
         )
         centrar_ventana(self)
-        self.actualizar_estado("Panel de administracion listo.")
+        self.actualizar_estado("Panel de administración listo.")
 
     def _configurar_recursos(self) -> None:
         self.setWindowIcon(cargar_icono(IMAGENES_SISTEMA["logo"]))
@@ -94,13 +94,13 @@ class VistaAdministrador(QMainWindow):
             f"Procesados: {resumen['alimentos_procesados']})"
         )
         self.interfaz.lblObjetivosValor.setText(
-            f"Perdida de peso: {resumen['objetivo_perdida']} | "
+            f"Pérdida de peso: {resumen['objetivo_perdida']} | "
             f"Ganancia de masa: {resumen['objetivo_ganancia']} | "
             f"Mantenimiento: {resumen['objetivo_mantenimiento']}"
         )
         self.interfaz.lblActividadGlobalValor.setText(
             f"{resumen['total_registros_diarios']} jornadas registradas | "
-            f"Promedio calorico global: {resumen['promedio_calorico_global']:.1f} kcal/dia"
+            f"Promedio calórico global: {resumen['promedio_calorico_global']:.1f} kcal/día"
         )
 
         mapa_detalle = {
@@ -122,7 +122,7 @@ class VistaAdministrador(QMainWindow):
                 else f"{persona.peso_kg:.1f}"
             )
             nombre_visible = (
-                f"{persona.nombre} (Sesion actual)"
+                f"{persona.nombre} (Sesión actual)"
                 if persona.cedula == cedula_admin_actual
                 else persona.nombre
             )

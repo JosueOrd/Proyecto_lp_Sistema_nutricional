@@ -100,7 +100,7 @@ class ControladorAlimento:
                 mostrar_advertencia(
                     dialogo,
                     "Campos requeridos",
-                    "Debe ingresar el codigo y el nombre del alimento.",
+                    "Debe ingresar el código y el nombre del alimento.",
                 )
                 return
             try:
@@ -109,11 +109,11 @@ class ControladorAlimento:
                 mostrar_informacion(
                     dialogo,
                     "Registro exitoso",
-                    f"El alimento {alimento.nombre} fue agregado al catalogo.",
+                    f"El alimento {alimento.nombre} fue agregado al catálogo.",
                 )
                 dialogo.accept()
             except ErrorNutricore as error:
-                mostrar_error(dialogo, "Error de validacion", str(error))
+                mostrar_error(dialogo, "Error de validación", str(error))
 
         dialogo.interfaz.btnGuardar.clicked.connect(guardar)
         dialogo.interfaz.btnLimpiar.clicked.connect(dialogo.limpiar_campos)
@@ -131,7 +131,7 @@ class ControladorAlimento:
             mostrar_advertencia(
                 padre,
                 "Alimento no encontrado",
-                f"No existe un alimento registrado con codigo {codigo}.",
+                f"No existe un alimento registrado con código {codigo}.",
             )
             return False
 
@@ -146,7 +146,7 @@ class ControladorAlimento:
                 actualizado[0] = True
                 mostrar_informacion(
                     dialogo,
-                    "Actualizacion exitosa",
+                    "Actualización exitosa",
                     "El alimento fue actualizado correctamente.",
                 )
                 dialogo.accept()
@@ -184,14 +184,14 @@ class ControladorAlimento:
             if self.abrir_formulario_registro(dialogo) is not None:
                 recargar()
                 if al_cambiar_estado:
-                    al_cambiar_estado("Nuevo alimento agregado al catalogo.")
+                    al_cambiar_estado("Nuevo alimento agregado al catálogo.")
 
         def modificar() -> None:
             codigo = dialogo.obtener_codigo_seleccionado()
             if not codigo:
                 mostrar_advertencia(
                     dialogo,
-                    "Seleccion requerida",
+                    "Selección requerida",
                     "Debe seleccionar un alimento de la tabla para modificar.",
                 )
                 return
@@ -205,14 +205,14 @@ class ControladorAlimento:
             if not codigo:
                 mostrar_advertencia(
                     dialogo,
-                    "Seleccion requerida",
+                    "Selección requerida",
                     "Debe seleccionar un alimento de la tabla para eliminar.",
                 )
                 return
             if not confirmar_accion(
                 dialogo,
-                "Confirmar eliminacion",
-                f"Esta seguro de eliminar el alimento {codigo} del catalogo?",
+                "Confirmar eliminación",
+                f"¿Está seguro de eliminar el alimento {codigo} del catálogo?",
             ):
                 return
             try:
@@ -220,8 +220,8 @@ class ControladorAlimento:
                 recargar()
                 mostrar_informacion(
                     dialogo,
-                    "Eliminacion exitosa",
-                    "El alimento fue eliminado del catalogo.",
+                    "Eliminación exitosa",
+                    "El alimento fue eliminado del catálogo.",
                 )
                 if al_cambiar_estado:
                     al_cambiar_estado(f"Alimento {codigo} eliminado.")
@@ -233,7 +233,7 @@ class ControladorAlimento:
             if not codigo:
                 mostrar_advertencia(
                     dialogo,
-                    "Seleccion requerida",
+                    "Selección requerida",
                     "Debe seleccionar un alimento de la tabla para ver su detalle.",
                 )
                 return
@@ -242,18 +242,18 @@ class ControladorAlimento:
                 mostrar_error(
                     dialogo,
                     "Alimento no encontrado",
-                    f"No se encontro el alimento con codigo {codigo}.",
+                    f"No se encontró el alimento con código {codigo}.",
                 )
                 return
             aporte = alimento.aporte_base
             mensaje = (
-                f"Codigo: {alimento.codigo}\n"
+                f"Código: {alimento.codigo}\n"
                 f"Nombre: {alimento.nombre}\n"
                 f"Tipo: {alimento.tipo_etiqueta()}\n"
-                f"Porcion de referencia: {alimento.porcion_referencia_gramos:.1f} g\n\n"
+                f"Porción de referencia: {alimento.porcion_referencia_gramos:.1f} g\n\n"
                 f"Aporte nutricional base:\n"
-                f"  - Calorias: {aporte.calorias:.1f} kcal\n"
-                f"  - Proteinas: {aporte.proteinas:.1f} g\n"
+                f"  - Calorías: {aporte.calorias:.1f} kcal\n"
+                f"  - Proteínas: {aporte.proteinas:.1f} g\n"
                 f"  - Carbohidratos: {aporte.carbohidratos:.1f} g\n"
                 f"  - Grasas: {aporte.grasas:.1f} g\n\n"
                 f"Detalle:\n{alimento.resumen_detalle()}"

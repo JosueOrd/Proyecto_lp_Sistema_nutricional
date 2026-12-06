@@ -130,13 +130,13 @@ class SistemaNutricional:
         """Valida credenciales de acceso y establece el usuario activo."""
         cedula_limpia = cedula.strip() if isinstance(cedula, str) else ""
         if not cedula_limpia:
-            raise ErrorAutenticacion("Debe ingresar su usuario o cedula.")
+            raise ErrorAutenticacion("Debe ingresar su usuario o cédula.")
         if not contrasena:
             raise ErrorAutenticacion("Debe ingresar su contraseña.")
 
         persona = self.buscar_persona_por_cedula(cedula_limpia)
         if persona is None or not persona.verificar_contrasena(contrasena):
-            raise ErrorAutenticacion("Usuario/cedula o contraseña incorrectos.")
+            raise ErrorAutenticacion("Usuario/cédula o contraseña incorrectos.")
 
         self._usuario_activo = persona
         return persona
@@ -154,7 +154,7 @@ class SistemaNutricional:
         """Cambia la persona en seguimiento dentro de la sesion actual."""
         persona = self.buscar_persona_por_cedula(cedula)
         if persona is None:
-            raise ErrorValidacion(f"No existe una persona registrada con cedula {cedula}.")
+            raise ErrorValidacion(f"No existe una persona registrada con cédula {cedula}.")
         self._usuario_activo = persona
         return persona
 
@@ -164,17 +164,17 @@ class SistemaNutricional:
 
     def agregar_persona(self, persona: Persona) -> None:
         if not isinstance(persona, Persona):
-            raise ErrorValidacion("El objeto proporcionado no es una Persona valida.")
+            raise ErrorValidacion("El objeto proporcionado no es una Persona válida.")
         if self.buscar_persona_por_cedula(persona.cedula) is not None:
             raise ErrorValidacion(
-                f"Ya existe una persona registrada con la cedula {persona.cedula}."
+                f"Ya existe una persona registrada con la cédula {persona.cedula}."
             )
         self._personas.append(persona)
         self.guardar_estado()
 
     def actualizar_persona(self, persona_actualizada: Persona) -> None:
         if not isinstance(persona_actualizada, Persona):
-            raise ErrorValidacion("El objeto proporcionado no es una Persona valida.")
+            raise ErrorValidacion("El objeto proporcionado no es una Persona válida.")
         for indice, persona in enumerate(self._personas):
             if persona.cedula == persona_actualizada.cedula:
                 self._personas[indice] = persona_actualizada
@@ -186,7 +186,7 @@ class SistemaNutricional:
                 self.guardar_estado()
                 return
         raise ErrorValidacion(
-            f"No se encontro una persona con la cedula {persona_actualizada.cedula}."
+            f"No se encontró una persona con la cédula {persona_actualizada.cedula}."
         )
 
     def eliminar_persona(self, cedula: str) -> None:
@@ -197,7 +197,7 @@ class SistemaNutricional:
             )
         if self._usuario_activo is not None and self._usuario_activo.cedula == cedula_limpia:
             raise ErrorValidacion(
-                "No puede eliminar el usuario que tiene la sesion activa."
+                "No puede eliminar el usuario que tiene la sesión activa."
             )
         cantidad_previa = len(self._personas)
         self._personas = list(
@@ -205,7 +205,7 @@ class SistemaNutricional:
         )
         if len(self._personas) == cantidad_previa:
             raise ErrorValidacion(
-                f"No existe una persona registrada con la cedula {cedula_limpia}."
+                f"No existe una persona registrada con la cédula {cedula_limpia}."
             )
         self.guardar_estado()
 
@@ -221,24 +221,24 @@ class SistemaNutricional:
 
     def agregar_alimento(self, alimento: Alimento) -> None:
         if not isinstance(alimento, Alimento):
-            raise ErrorValidacion("El objeto proporcionado no es un Alimento valido.")
+            raise ErrorValidacion("El objeto proporcionado no es un Alimento válido.")
         if self.buscar_alimento_por_codigo(alimento.codigo) is not None:
             raise ErrorValidacion(
-                f"Ya existe un alimento registrado con el codigo {alimento.codigo}."
+                f"Ya existe un alimento registrado con el código {alimento.codigo}."
             )
         self._alimentos.append(alimento)
         self.guardar_estado()
 
     def actualizar_alimento(self, alimento_actualizado: Alimento) -> None:
         if not isinstance(alimento_actualizado, Alimento):
-            raise ErrorValidacion("El objeto proporcionado no es un Alimento valido.")
+            raise ErrorValidacion("El objeto proporcionado no es un Alimento válido.")
         for indice, alimento in enumerate(self._alimentos):
             if alimento.codigo == alimento_actualizado.codigo:
                 self._alimentos[indice] = alimento_actualizado
                 self.guardar_estado()
                 return
         raise ErrorValidacion(
-            f"No existe un alimento registrado con el codigo {alimento_actualizado.codigo}."
+            f"No existe un alimento registrado con el código {alimento_actualizado.codigo}."
         )
 
     def eliminar_alimento(self, codigo: str) -> None:
@@ -249,7 +249,7 @@ class SistemaNutricional:
         )
         if len(self._alimentos) == cantidad_previa:
             raise ErrorValidacion(
-                f"No existe un alimento registrado con el codigo {codigo_limpio}."
+                f"No existe un alimento registrado con el código {codigo_limpio}."
             )
         self.guardar_estado()
 

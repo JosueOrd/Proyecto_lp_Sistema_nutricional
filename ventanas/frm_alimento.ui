@@ -90,7 +90,7 @@
    <item>
     <widget class="QGroupBox" name="grpDatosGenerales">
      <property name="title">
-      <string>Informacion nutricional base</string>
+      <string>Información nutricional base</string>
      </property>
      <layout class="QGridLayout" name="disposicionDatosGenerales">
       <property name="horizontalSpacing">
@@ -102,7 +102,7 @@
       <item row="0" column="0">
        <widget class="QLabel" name="lblCodigo">
         <property name="text">
-         <string>Codigo:</string>
+         <string>Código:</string>
         </property>
        </widget>
       </item>
@@ -119,7 +119,7 @@
       <item row="0" column="2">
        <widget class="QLabel" name="lblPorcion">
         <property name="text">
-         <string>Porcion ref. (g):</string>
+         <string>Porción ref. (g):</string>
         </property>
        </widget>
       </item>
@@ -159,7 +159,7 @@
       <item row="2" column="0">
        <widget class="QLabel" name="lblCalorias">
         <property name="text">
-         <string>Calorias (kcal):</string>
+         <string>Calorías (kcal):</string>
         </property>
        </widget>
       </item>
@@ -176,7 +176,7 @@
       <item row="2" column="2">
        <widget class="QLabel" name="lblProteinas">
         <property name="text">
-         <string>Proteinas (g):</string>
+         <string>Proteínas (g):</string>
         </property>
        </widget>
       </item>
@@ -375,7 +375,7 @@
         <item>
          <widget class="QCheckBox" name="chkAltoCalorias">
           <property name="text">
-           <string>Alto en calorias</string>
+           <string>Alto en calorías</string>
           </property>
          </widget>
         </item>

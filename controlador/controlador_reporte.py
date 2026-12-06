@@ -30,7 +30,7 @@ class ControladorReporte:
         if persona is None:
             mostrar_advertencia(
                 padre,
-                "Sin sesion activa",
+                "Sin sesión activa",
                 "Debe seleccionar o autenticar una persona primero.",
             )
             return
@@ -50,12 +50,12 @@ class ControladorReporte:
                         tipo_filtro=tipo,
                     )
                     encabezados = [
-                        "Codigo",
+                        "Código",
                         "Alimento",
                         "Tipo",
-                        "Porcion (g)",
-                        "Calorias",
-                        "Proteinas (g)",
+                        "Porción (g)",
+                        "Calorías",
+                        "Proteínas (g)",
                     ]
                     filas = [
                         [
@@ -70,7 +70,7 @@ class ControladorReporte:
                     ]
                     resumen = (
                         f"Filtro aplicado: alimentos tipo '{tipo}' con al menos "
-                        f"{umbral:.1f} kcal por porcion.\n"
+                        f"{umbral:.1f} kcal por porción.\n"
                         f"Total de alimentos encontrados: {len(alimentos)}."
                     )
 
@@ -83,11 +83,11 @@ class ControladorReporte:
                     )
                     encabezados = [
                         "Fecha",
-                        "Calorias",
-                        "Proteinas (g)",
+                        "Calorías",
+                        "Proteínas (g)",
                         "Carbohidratos (g)",
                         "Grasas (g)",
-                        "Situacion detectada",
+                        "Situación detectada",
                     ]
                     filas = []
                     for registro in dias:
@@ -96,7 +96,7 @@ class ControladorReporte:
                         detalle = (
                             "; ".join(evaluacion.observaciones)
                             if evaluacion.observaciones
-                            else f"Proteina inferior a {min_prot:.1f} g"
+                            else f"Proteína inferior a {min_prot:.1f} g"
                         )
                         filas.append(
                             [
@@ -110,7 +110,7 @@ class ControladorReporte:
                         )
                     resumen = (
                         f"Usuario evaluado: {persona.nombre}.\n"
-                        f"Dias con proteina menor a {min_prot:.1f} g o incumplimiento de meta: "
+                        f"Días con proteína menor a {min_prot:.1f} g o incumplimiento de meta: "
                         f"{len(dias)}."
                     )
 
@@ -118,8 +118,8 @@ class ControladorReporte:
                     agrupado = self._servicio.reporte_consumo_por_momento_comida(persona)
                     encabezados = [
                         "Momento de comida",
-                        "Calorias (kcal)",
-                        "Proteinas (g)",
+                        "Calorías (kcal)",
+                        "Proteínas (g)",
                         "Carbohidratos (g)",
                         "Grasas (g)",
                     ]
@@ -135,9 +135,9 @@ class ControladorReporte:
                     ]
                     total_cal = sum(c.calorias for c in agrupado.values())
                     resumen = (
-                        f"Distribucion acumulada del historial de {persona.nombre} "
+                        f"Distribución acumulada del historial de {persona.nombre} "
                         f"por momento de comida.\n"
-                        f"Calorias totales acumuladas en todos los momentos: {total_cal:.1f} kcal."
+                        f"Calorías totales acumuladas en todos los momentos: {total_cal:.1f} kcal."
                     )
 
                 elif clave == "promedio_periodo":
@@ -148,11 +148,11 @@ class ControladorReporte:
                         )
                     )
                     encabezados = [
-                        "Periodo evaluado",
-                        "Dias registrados",
-                        "Promedio calorico diario",
-                        "Calorias acumuladas",
-                        "Proteinas acumuladas",
+                        "Período evaluado",
+                        "Días registrados",
+                        "Promedio calórico diario",
+                        "Calorías acumuladas",
+                        "Proteínas acumuladas",
                         "Carbohidratos acumulados",
                         "Grasas acumuladas",
                     ]
@@ -169,9 +169,9 @@ class ControladorReporte:
                         ]
                     ]
                     resumen = (
-                        f"Calculo acumulado y promedio diario para {persona.nombre} "
+                        f"Cálculo acumulado y promedio diario para {persona.nombre} "
                         f"entre {rango_txt}.\n"
-                        f"Promedio calorico diario: {promedio:.2f} kcal en {dias} dia(s) con registros."
+                        f"Promedio calórico diario: {promedio:.2f} kcal en {dias} día(s) con registros."
                     )
 
                 elif clave == "comparativo_meta":
@@ -202,8 +202,8 @@ class ControladorReporte:
                     resumen = (
                         f"Cruce meta ({persona.objetivo.nombre_objetivo()}) frente a "
                         f"ingesta real de {persona.nombre}.\n"
-                        f"Dias evaluados en el periodo: {len(comparativo)} | "
-                        f"Dias cumplidos: {cumplidos}."
+                        f"Días evaluados en el período: {len(comparativo)} | "
+                        f"Días cumplidos: {cumplidos}."
                     )
 
                 else:
@@ -215,7 +215,7 @@ class ControladorReporte:
                         persona, nutriente, limite
                     )
                     encabezados = [
-                        "Posicion",
+                        "Posición",
                         "Alimento",
                         "Tipo",
                         f"Aporte acumulado ({nutriente.value})",

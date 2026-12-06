@@ -23,7 +23,7 @@
    </font>
   </property>
   <property name="windowTitle">
-   <string>NutriCore - Panel de Administracion</string>
+   <string>NutriCore - Panel de Administración</string>
   </property>
   <widget class="QWidget" name="contenedorCentral">
    <layout class="QVBoxLayout" name="disposicionPrincipal">
@@ -81,14 +81,14 @@
            </font>
           </property>
           <property name="text">
-           <string>Panel de Administracion - NutriCore</string>
+           <string>Panel de Administración - NutriCore</string>
           </property>
          </widget>
         </item>
         <item>
          <widget class="QLabel" name="lblAdminActivo">
           <property name="text">
-           <string>Administrador en sesion: -</string>
+           <string>Administrador en sesión: -</string>
           </property>
          </widget>
         </item>
@@ -164,7 +164,7 @@
           </font>
          </property>
          <property name="text">
-          <string>Distribucion por sexo:</string>
+          <string>Distribución por sexo:</string>
          </property>
         </widget>
        </item>
@@ -206,7 +206,7 @@
           </font>
          </property>
          <property name="text">
-          <string>Catalogo de alimentos:</string>
+          <string>Catálogo de alimentos:</string>
          </property>
         </widget>
        </item>
@@ -265,7 +265,7 @@
     <item>
      <widget class="QGroupBox" name="grpGestionUsuarios">
       <property name="title">
-       <string>Administracion de cuentas y resumen por usuario</string>
+       <string>Administración de cuentas y resumen por usuario</string>
       </property>
       <layout class="QVBoxLayout" name="disposicionGestionUsuarios">
        <property name="spacing">
@@ -286,7 +286,7 @@
          <item>
           <widget class="QLineEdit" name="txtBuscar">
            <property name="placeholderText">
-            <string>Filtrar por cedula, nombre o rol</string>
+            <string>Filtrar por cédula, nombre o rol</string>
            </property>
           </widget>
          </item>
@@ -364,7 +364,7 @@
          <item>
           <widget class="QPushButton" name="btnGestionAlimentos">
            <property name="text">
-            <string>Catalogo de alimentos</string>
+            <string>Catálogo de alimentos</string>
            </property>
           </widget>
          </item>
@@ -458,10 +458,10 @@
   </widget>
   <action name="actCambiarUsuario">
    <property name="text">
-    <string>Cerrar sesion / Cambiar cuenta</string>
+    <string>Cerrar sesión / Cambiar cuenta</string>
    </property>
    <property name="toolTip">
-    <string>Volver a la pantalla de inicio de sesion</string>
+    <string>Volver a la pantalla de inicio de sesión</string>
    </property>
   </action>
   <action name="actSalir">
@@ -501,7 +501,7 @@
     <string>Alimentos</string>
    </property>
    <property name="toolTip">
-    <string>Administrar el catalogo global de alimentos</string>
+    <string>Administrar el catálogo global de alimentos</string>
    </property>
   </action>
   <action name="actActualizarReportes">
@@ -517,7 +517,7 @@
     <string>Acerca de</string>
    </property>
    <property name="toolTip">
-    <string>Mostrar informacion sobre el sistema NutriCore</string>
+    <string>Mostrar información sobre el sistema NutriCore</string>
    </property>
   </action>
  </widget>

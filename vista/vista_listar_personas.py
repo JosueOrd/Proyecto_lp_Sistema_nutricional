@@ -24,7 +24,7 @@ class VistaListarPersonas(QDialog):
         configurar_tabla_basica(
             self.interfaz.tblPersonas,
             [
-                "Cedula",
+                "Cédula",
                 "Nombre",
                 "Edad",
                 "Sexo",

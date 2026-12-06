@@ -19,10 +19,10 @@ class VistaReportes(QDialog):
     """Dialogo para ejecutar y visualizar los reportes nutricionales."""
 
     TIPOS_REPORTES = (
-        ("1. Alimentos altos en calorias (Filtro)", "alimentos_calorias"),
-        ("2. Dias con incumplimiento nutricional (Filtro)", "dias_incumplimiento"),
-        ("3. Consumo por momento de comida (Agrupacion)", "consumo_momento"),
-        ("4. Promedio y acumulado en rango de fechas (Calculo)", "promedio_periodo"),
+        ("1. Alimentos altos en calorías (Filtro)", "alimentos_calorias"),
+        ("2. Días con incumplimiento nutricional (Filtro)", "dias_incumplimiento"),
+        ("3. Consumo por momento de comida (Agrupación)", "consumo_momento"),
+        ("4. Promedio y acumulado en rango de fechas (Cálculo)", "promedio_periodo"),
         ("5. Comparativa meta vs ingesta real (Cruce)", "comparativo_meta"),
         ("6. Ranking de alimentos por nutriente (Cruce)", "ranking_alimentos"),
     )
@@ -74,12 +74,12 @@ class VistaReportes(QDialog):
 
         self.interfaz.cmbCriterio.clear()
         if clave == "alimentos_calorias":
-            self.interfaz.lblUmbral.setText("Calorias min.:")
+            self.interfaz.lblUmbral.setText("Calorías mín.:")
             self.interfaz.dspnUmbral.setValue(150.0)
             self.interfaz.lblNutriente.setText("Tipo alimento:")
             self.interfaz.cmbCriterio.addItems(["Todos", "Natural", "Procesado"])
         elif clave == "dias_incumplimiento":
-            self.interfaz.lblUmbral.setText("Proteina min. (g):")
+            self.interfaz.lblUmbral.setText("Proteína mín. (g):")
             self.interfaz.dspnUmbral.setValue(90.0)
             self.interfaz.lblNutriente.setText("Criterio:")
         elif clave == "ranking_alimentos":

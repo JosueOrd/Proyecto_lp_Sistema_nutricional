@@ -15,7 +15,7 @@ class VistaPersona(QDialog):
 
     OPCIONES_OBJETIVO = (
         ("Mantenimiento", "mantenimiento"),
-        ("Perdida de peso (-400 kcal)", "perdida"),
+        ("Pérdida de peso (-400 kcal)", "perdida"),
         ("Ganancia de masa (+350 kcal)", "ganancia"),
     )
 

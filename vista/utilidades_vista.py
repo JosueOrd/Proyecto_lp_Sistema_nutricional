@@ -107,7 +107,7 @@ def confirmar_accion(padre: QWidget | None, titulo: str, mensaje: str) -> bool:
     cuadro.setIcon(QMessageBox.Icon.Question)
     cuadro.setWindowTitle(titulo)
     cuadro.setText(mensaje)
-    boton_si = cuadro.addButton("Si", QMessageBox.ButtonRole.YesRole)
+    boton_si = cuadro.addButton("Sí", QMessageBox.ButtonRole.YesRole)
     boton_no = cuadro.addButton("No", QMessageBox.ButtonRole.NoRole)
     cuadro.setDefaultButton(boton_no)
     cuadro.exec()
