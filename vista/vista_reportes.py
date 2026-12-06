@@ -19,12 +19,12 @@ class VistaReportes(QDialog):
     """Dialogo para ejecutar y visualizar los reportes nutricionales."""
 
     TIPOS_REPORTES = (
-        ("1. Alimentos altos en calorías (Filtro)", "alimentos_calorias"),
-        ("2. Días con incumplimiento nutricional (Filtro)", "dias_incumplimiento"),
-        ("3. Consumo por momento de comida (Agrupación)", "consumo_momento"),
-        ("4. Promedio y acumulado en rango de fechas (Cálculo)", "promedio_periodo"),
-        ("5. Comparativa meta vs ingesta real (Cruce)", "comparativo_meta"),
-        ("6. Ranking de alimentos por nutriente (Cruce)", "ranking_alimentos"),
+        ("1. Alimentos altos en calorías", "alimentos_calorias"),
+        ("2. Días con incumplimiento nutricional", "dias_incumplimiento"),
+        ("3. Consumo por momento de comida", "consumo_momento"),
+        ("4. Promedio y acumulado en rango de fechas", "promedio_periodo"),
+        ("5. Comparativa meta vs ingesta real", "comparativo_meta"),
+        ("6. Ranking de alimentos por nutriente", "ranking_alimentos"),
     )
 
     def __init__(self, padre: QWidget | None = None) -> None:

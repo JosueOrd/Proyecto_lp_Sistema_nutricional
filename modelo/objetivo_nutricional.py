@@ -122,26 +122,31 @@ class ObjetivoNutricional(ABC):
         else:
             if pct_cal < min_cal_pct:
                 observaciones.append(
-                    f"Ingesta calórica por debajo del mínimo recomendado ({pct_cal:.1f}%)."
+                    f"Ingesta calórica por debajo del mínimo recomendado: "
+                    f"{consumo.calorias:.1f} / {self._calorias_objetivo:.1f} kcal ({pct_cal:.1f}% de la meta)."
                 )
             elif pct_cal > max_cal_pct:
                 observaciones.append(
-                    f"Exceso calórico respecto a la meta diaria ({pct_cal:.1f}%)."
+                    f"Exceso calórico diario: "
+                    f"{consumo.calorias:.1f} / {self._calorias_objetivo:.1f} kcal ({pct_cal:.1f}% de la meta)."
                 )
 
             if pct_prot < min_prot_pct:
                 observaciones.append(
-                    f"Aporte insuficiente de proteínas ({pct_prot:.1f}% de la meta)."
+                    f"Aporte insuficiente de proteínas: "
+                    f"{consumo.proteinas:.1f} / {self._proteinas_objetivo:.1f} g ({pct_prot:.1f}% de la meta)."
                 )
 
             if pct_carb > 120.0:
                 observaciones.append(
-                    f"Consumo elevado de carbohidratos ({pct_carb:.1f}% de la meta)."
+                    f"Consumo elevado de carbohidratos: "
+                    f"{consumo.carbohidratos:.1f} / {self._carbohidratos_objetivo:.1f} g ({pct_carb:.1f}% de la meta)."
                 )
 
             if pct_grasas > 120.0:
                 observaciones.append(
-                    f"Consumo elevado de grasas ({pct_grasas:.1f}% de la meta)."
+                    f"Consumo elevado de grasas: "
+                    f"{consumo.grasas:.1f} / {self._grasas_objetivo:.1f} g ({pct_grasas:.1f}% de la meta)."
                 )
 
         cumplido = (

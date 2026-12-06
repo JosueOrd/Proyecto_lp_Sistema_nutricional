@@ -135,18 +135,17 @@ class ControladorConsumo:
                 if registro is not None
                 else None
             )
-            if total is not None:
-                dialogo.interfaz.lblTotalesDia.setText(
-                    f"Totales del día: {total.calorias:.1f} kcal | "
-                    f"Proteínas: {total.proteinas:.1f} g | "
-                    f"Carbohidratos: {total.carbohidratos:.1f} g | "
-                    f"Grasas: {total.grasas:.1f} g"
-                )
-            else:
-                dialogo.interfaz.lblTotalesDia.setText(
-                    "Totales del día: 0.0 kcal | Proteínas: 0.0 g | "
-                    "Carbohidratos: 0.0 g | Grasas: 0.0 g"
-                )
+            objetivo = persona.objetivo
+            cal_act = total.calorias if total is not None else 0.0
+            prot_act = total.proteinas if total is not None else 0.0
+            carb_act = total.carbohidratos if total is not None else 0.0
+            grasas_act = total.grasas if total is not None else 0.0
+            dialogo.interfaz.lblTotalesDia.setText(
+                f"Totales del día: {cal_act:.1f} / {objetivo.calorias_objetivo:.1f} kcal | "
+                f"Proteínas: {prot_act:.1f} / {objetivo.proteinas_objetivo:.1f} g | "
+                f"Carbohidratos: {carb_act:.1f} / {objetivo.carbohidratos_objetivo:.1f} g | "
+                f"Grasas: {grasas_act:.1f} / {objetivo.grasas_objetivo:.1f} g"
+            )
 
             evaluacion = persona.evaluar_dia(fecha)
             estado = "Meta cumplida" if evaluacion.cumplido else "Meta pendiente"

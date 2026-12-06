@@ -62,8 +62,12 @@ class VistaConsumo(QDialog):
     def cargar_catalogo_alimentos(self, alimentos: list[Alimento]) -> None:
         self.interfaz.cmbAlimento.clear()
         for alimento in alimentos:
+            aporte = alimento.aporte_base
             etiqueta = (
-                f"{alimento.nombre} ({alimento.aporte_base.calorias:.0f} kcal / "
+                f"{alimento.nombre} ({aporte.calorias:.0f} kcal | "
+                f"Prot: {aporte.proteinas:.1f} g | "
+                f"Carb: {aporte.carbohidratos:.1f} g | "
+                f"Grasas: {aporte.grasas:.1f} g / "
                 f"{alimento.porcion_referencia_gramos:.0f} g)"
             )
             self.interfaz.cmbAlimento.addItem(etiqueta, alimento.codigo)

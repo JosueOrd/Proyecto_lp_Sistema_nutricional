@@ -101,12 +101,12 @@ class ControladorAcceso:
                 dialogo.accept()
             except ErrorAutenticacion as error:
                 mostrar_error(dialogo, "Acceso denegado", str(error))
-                dialogo.limpiar_contrasena()
+                dialogo.interfaz.txtContrasena.setFocus()
+                dialogo.interfaz.txtContrasena.selectAll()
             except ErrorPersistencia as error:
                 mostrar_error(dialogo, "Error de almacenamiento", str(error))
 
         dialogo.interfaz.btnIngresar.clicked.connect(intentar_ingreso)
-        dialogo.interfaz.txtContrasena.returnPressed.connect(intentar_ingreso)
 
         dialogo.exec()
         return autenticado[0]
