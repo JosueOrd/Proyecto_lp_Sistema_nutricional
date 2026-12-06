@@ -4,6 +4,7 @@ from PyQt6.QtWidgets import QWidget
 
 from modelo.enumeraciones import Nutriente
 from modelo.excepciones import ErrorNutricore
+from modelo.persona import Persona
 from modelo.servicio_reportes import ServicioReportes
 from modelo.sistema_nutricional import SistemaNutricional
 from vista.utilidades_vista import mostrar_advertencia, mostrar_error
@@ -25,8 +26,16 @@ class ControladorReporte:
     def servicio(self) -> ServicioReportes:
         return self._servicio
 
-    def abrir_ventana_reportes(self, padre: QWidget | None = None) -> None:
-        persona = self._sistema.usuario_activo
+    def abrir_ventana_reportes(
+        self,
+        padre: QWidget | None = None,
+        persona_objetivo: Persona | None = None,
+    ) -> None:
+        persona = (
+            persona_objetivo
+            if persona_objetivo is not None
+            else self._sistema.usuario_activo
+        )
         if persona is None:
             mostrar_advertencia(
                 padre,
@@ -36,6 +45,7 @@ class ControladorReporte:
             return
 
         dialogo = VistaReportes(padre)
+        dialogo.setWindowTitle(f"NutriCore - Reportes de {persona.nombre}")
 
         def generar() -> None:
             clave = dialogo.obtener_clave_reporte()

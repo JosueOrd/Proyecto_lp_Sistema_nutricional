@@ -349,6 +349,13 @@
           </widget>
          </item>
          <item>
+          <widget class="QPushButton" name="btnVerReportesUsuario">
+           <property name="text">
+            <string>Ver reportes del usuario</string>
+           </property>
+          </widget>
+         </item>
+         <item>
           <spacer name="espaciadorAcciones">
            <property name="orientation">
             <enum>Qt::Horizontal</enum>

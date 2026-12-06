@@ -46,6 +46,7 @@ class ControladorPrincipal:
             servicio_reportes=self.servicio_reportes,
             controlador_persona=self.controlador_persona,
             controlador_alimento=self.controlador_alimento,
+            controlador_reporte=self.controlador_reporte,
             al_cambiar_cuenta=self._marcar_cambio_usuario,
         )
         self.vista_principal: VistaPrincipal | None = None

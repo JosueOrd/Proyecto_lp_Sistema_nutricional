@@ -2,6 +2,7 @@
 
 from controlador.controlador_alimento import ControladorAlimento
 from controlador.controlador_persona import ControladorPersona
+from controlador.controlador_reporte import ControladorReporte
 from modelo.excepciones import ErrorNutricore
 from modelo.servicio_reportes import ServicioReportes
 from modelo.sistema_nutricional import SistemaNutricional
@@ -24,12 +25,14 @@ class ControladorAdministrador:
         servicio_reportes: ServicioReportes,
         controlador_persona: ControladorPersona,
         controlador_alimento: ControladorAlimento,
+        controlador_reporte: ControladorReporte,
         al_cambiar_cuenta=None,
     ) -> None:
         self._sistema = sistema
         self._servicio_reportes = servicio_reportes
         self._controlador_persona = controlador_persona
         self._controlador_alimento = controlador_alimento
+        self._controlador_reporte = controlador_reporte
         self._al_cambiar_cuenta = al_cambiar_cuenta
         self.vista_admin: VistaAdministrador | None = None
 
@@ -53,6 +56,7 @@ class ControladorAdministrador:
         ui.btnRegistrarUsuario.clicked.connect(self._registrar_usuario)
         ui.btnModificarUsuario.clicked.connect(self._modificar_usuario)
         ui.btnEliminarUsuario.clicked.connect(self._eliminar_usuario)
+        ui.btnVerReportesUsuario.clicked.connect(self._ver_reportes_usuario)
         ui.btnGestionAlimentos.clicked.connect(self._abrir_catalogo_alimentos)
         ui.btnActualizarReportes.clicked.connect(self._refrescar_reporte_manual)
 
@@ -162,6 +166,38 @@ class ControladorAdministrador:
             )
         except ErrorNutricore as error:
             mostrar_error(self.vista_admin, "No se pudo eliminar", str(error))
+
+    def _ver_reportes_usuario(self) -> None:
+        if self.vista_admin is None:
+            return
+        cedula = self.vista_admin.obtener_cedula_seleccionada()
+        if not cedula:
+            mostrar_advertencia(
+                self.vista_admin,
+                "Selección requerida",
+                "Debe seleccionar un usuario de la tabla para ver sus reportes.",
+            )
+            return
+        persona = self._sistema.buscar_persona_por_cedula(cedula)
+        if persona is None:
+            mostrar_error(
+                self.vista_admin,
+                "Usuario no encontrado",
+                f"No existe una cuenta registrada con cédula {cedula}.",
+            )
+            return
+        if persona.es_administrador:
+            mostrar_advertencia(
+                self.vista_admin,
+                "Usuario administrador",
+                "Los reportes nutricionales individuales aplican únicamente a usuarios regulares.",
+            )
+            return
+        self._controlador_reporte.abrir_ventana_reportes(
+            self.vista_admin,
+            persona_objetivo=persona,
+        )
+        self.actualizar_vista(f"Reportes individuales de {persona.nombre} consultados.")
 
     def _abrir_catalogo_alimentos(self) -> None:
         if self.vista_admin is None:

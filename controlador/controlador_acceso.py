@@ -98,17 +98,6 @@ class ControladorAcceso:
                         return
 
                 autenticado[0] = True
-                perfil_texto = (
-                    "Panel de Administración"
-                    if persona.es_administrador
-                    else "Seguimiento Nutricional"
-                )
-                mostrar_informacion(
-                    dialogo,
-                    "Bienvenido a NutriCore",
-                    f"Inicio de sesión exitoso ({perfil_texto}).\n"
-                    f"Bienvenido, {persona.nombre}.",
-                )
                 dialogo.accept()
             except ErrorAutenticacion as error:
                 mostrar_error(dialogo, "Acceso denegado", str(error))

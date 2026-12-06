@@ -64,6 +64,7 @@ class VistaAdministrador(QMainWindow):
 
         self.interfaz.btnRegistrarUsuario.setIcon(icono_registrar)
         self.interfaz.btnModificarUsuario.setIcon(icono_mostrar)
+        self.interfaz.btnVerReportesUsuario.setIcon(icono_listar)
         self.interfaz.btnGestionAlimentos.setIcon(icono_listar)
         self.interfaz.btnActualizarReportes.setIcon(icono_mostrar)
 
