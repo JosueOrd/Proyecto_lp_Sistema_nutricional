@@ -32,11 +32,11 @@ class VistaListarAlimentos(QDialog):
                 "Proteinas (g)",
                 "Carbohidratos (g)",
                 "Grasas (g)",
-                "Detalle",
             ],
         )
         self.interfaz.btnNuevo.setIcon(cargar_icono(IMAGENES_SISTEMA["registrar"]))
         self.interfaz.btnModificar.setIcon(cargar_icono(IMAGENES_SISTEMA["mostrar"]))
+        self.interfaz.btnDetalle.setIcon(cargar_icono(IMAGENES_SISTEMA["mostrar"]))
         centrar_ventana(self)
 
     def cargar_tabla(self, alimentos: list[Alimento]) -> None:
@@ -53,7 +53,6 @@ class VistaListarAlimentos(QDialog):
                 f"{aporte.proteinas:.1f}",
                 f"{aporte.carbohidratos:.1f}",
                 f"{aporte.grasas:.1f}",
-                alimento.resumen_detalle(),
             ]
             for columna, texto in enumerate(valores):
                 celda = QTableWidgetItem(texto)

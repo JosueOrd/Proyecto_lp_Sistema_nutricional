@@ -162,6 +162,13 @@
       </widget>
      </item>
      <item>
+      <widget class="QPushButton" name="btnDetalle">
+       <property name="text">
+        <string>Detalle</string>
+       </property>
+      </widget>
+     </item>
+     <item>
       <spacer name="espaciadorBotones">
        <property name="orientation">
         <enum>Qt::Horizontal</enum>

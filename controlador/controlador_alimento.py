@@ -228,6 +228,38 @@ class ControladorAlimento:
             except ErrorNutricore as error:
                 mostrar_error(dialogo, "Error al eliminar", str(error))
 
+        def ver_detalle() -> None:
+            codigo = dialogo.obtener_codigo_seleccionado()
+            if not codigo:
+                mostrar_advertencia(
+                    dialogo,
+                    "Seleccion requerida",
+                    "Debe seleccionar un alimento de la tabla para ver su detalle.",
+                )
+                return
+            alimento = self._sistema.buscar_alimento_por_codigo(codigo)
+            if alimento is None:
+                mostrar_error(
+                    dialogo,
+                    "Alimento no encontrado",
+                    f"No se encontro el alimento con codigo {codigo}.",
+                )
+                return
+            aporte = alimento.aporte_base
+            mensaje = (
+                f"Codigo: {alimento.codigo}\n"
+                f"Nombre: {alimento.nombre}\n"
+                f"Tipo: {alimento.tipo_etiqueta()}\n"
+                f"Porcion de referencia: {alimento.porcion_referencia_gramos:.1f} g\n\n"
+                f"Aporte nutricional base:\n"
+                f"  - Calorias: {aporte.calorias:.1f} kcal\n"
+                f"  - Proteinas: {aporte.proteinas:.1f} g\n"
+                f"  - Carbohidratos: {aporte.carbohidratos:.1f} g\n"
+                f"  - Grasas: {aporte.grasas:.1f} g\n\n"
+                f"Detalle:\n{alimento.resumen_detalle()}"
+            )
+            mostrar_informacion(dialogo, f"Detalle de {alimento.nombre}", mensaje)
+
         dialogo.interfaz.btnBuscar.clicked.connect(recargar)
         dialogo.interfaz.txtBuscar.returnPressed.connect(recargar)
         dialogo.interfaz.cmbTipoFiltro.currentIndexChanged.connect(recargar)
@@ -235,6 +267,7 @@ class ControladorAlimento:
         dialogo.interfaz.btnNuevo.clicked.connect(nuevo)
         dialogo.interfaz.btnModificar.clicked.connect(modificar)
         dialogo.interfaz.btnEliminar.clicked.connect(eliminar)
+        dialogo.interfaz.btnDetalle.clicked.connect(ver_detalle)
         dialogo.interfaz.btnCerrar.clicked.connect(dialogo.close)
 
         recargar()

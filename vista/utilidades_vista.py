@@ -72,7 +72,8 @@ def configurar_tabla_basica(tabla: QTableWidget, encabezados: list[str]) -> None
     tabla.setAlternatingRowColors(True)
     cabecera = tabla.horizontalHeader()
     if cabecera is not None:
-        cabecera.setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+        cabecera.setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
+        cabecera.setStretchLastSection(True)
 
 
 def _mostrar_dialogo(
