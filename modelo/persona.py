@@ -17,13 +17,33 @@ SEXOS_PERMITIDOS = ("M", "F")
 
 
 def validar_cedula(cedula: str) -> bool:
-    """Valida que la cedula tenga exactamente 10 digitos y no sea repetitiva."""
+    """Valida una cedula ecuatoriana de 10 digitos con provincia y digito verificador."""
     if not isinstance(cedula, str):
         return False
     cedula_limpia = cedula.strip()
     if len(cedula_limpia) != 10 or not cedula_limpia.isdigit():
         return False
-    return len(set(cedula_limpia)) > 1
+    if len(set(cedula_limpia)) <= 1:
+        return False
+
+    provincia = int(cedula_limpia[:2])
+    if not (1 <= provincia <= 24 or provincia == 30):
+        return False
+
+    tercer_digito = int(cedula_limpia[2])
+    if tercer_digito >= 6:
+        return False
+
+    suma = 0
+    for indice, coeficiente in enumerate((2, 1, 2, 1, 2, 1, 2, 1, 2)):
+        producto = int(cedula_limpia[indice]) * coeficiente
+        if producto >= 10:
+            producto -= 9
+        suma += producto
+
+    residuo = suma % 10
+    digito_esperado = 0 if residuo == 0 else 10 - residuo
+    return digito_esperado == int(cedula_limpia[9])
 
 
 def cifrar_contrasena(contrasena: str) -> str:
@@ -174,7 +194,7 @@ class Persona:
         )
         if not es_admin_principal and not validar_cedula(self._cedula):
             raise ErrorValidacion(
-                "La cedula debe contener exactamente 10 digitos numericos validos."
+                "La cedula ingresada no corresponde a una cedula valida."
             )
         if not self._nombre or len(self._nombre) < 3:
             raise ErrorValidacion("El nombre debe tener al menos 3 caracteres.")
