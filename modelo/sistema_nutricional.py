@@ -1,7 +1,6 @@
 """Fachada principal del modelo que gestiona personas, alimentos y persistencia."""
 
 from datetime import date
-from typing import Any
 
 from modelo.alimento import Alimento, AlimentoNatural, AlimentoProcesado
 from modelo.consumo_nutricional import ConsumoNutricional
@@ -29,7 +28,6 @@ class SistemaNutricional:
         self._persistencia = persistencia or GestorPersistenciaArchivos()
         self._personas: list[Persona] = []
         self._alimentos: list[Alimento] = []
-        self._configuracion: dict[str, Any] = {}
         self._usuario_activo: Persona | None = None
         self._advertencia_inicio: str | None = None
 
@@ -41,10 +39,6 @@ class SistemaNutricional:
     def usuario_activo(self) -> Persona | None:
         return self._usuario_activo
 
-    @property
-    def configuracion(self) -> dict[str, Any]:
-        return dict(self._configuracion)
-
     def inicializar(self) -> None:
         """Carga el estado desde disco o crea datos iniciales de demostracion si faltan."""
         self._advertencia_inicio = None
@@ -52,7 +46,6 @@ class SistemaNutricional:
 
         personas_cargadas: list[Persona] | None = None
         alimentos_cargados: list[Alimento] | None = None
-        config_cargada: dict[str, Any] | None = None
 
         try:
             personas_cargadas = self._persistencia.cargar_personas()
@@ -61,11 +54,6 @@ class SistemaNutricional:
 
         try:
             alimentos_cargados = self._persistencia.cargar_alimentos()
-        except ErrorPersistencia as error:
-            problemas.append(str(error))
-
-        try:
-            config_cargada = self._persistencia.cargar_configuracion()
         except ErrorPersistencia as error:
             problemas.append(str(error))
 
@@ -78,14 +66,6 @@ class SistemaNutricional:
             list(personas_cargadas)
             if personas_cargadas is not None
             else [self._crear_administrador_inicial()]
-        )
-        self._configuracion = (
-            dict(config_cargada)
-            if config_cargada is not None
-            else {
-                "nombre_sistema": "NutriCore",
-                "version": "1.0",
-            }
         )
 
         cambio_migracion = False
@@ -114,17 +94,15 @@ class SistemaNutricional:
         if (
             personas_cargadas is None
             or alimentos_cargados is None
-            or config_cargada is None
             or cambio_migracion
             or problemas
         ):
             self.guardar_estado()
 
     def guardar_estado(self) -> None:
-        """Persiste personas, catalogo de alimentos y configuracion en disco."""
+        """Persiste personas y catalogo de alimentos en disco."""
         self._persistencia.guardar_personas(self._personas)
         self._persistencia.guardar_alimentos(self._alimentos)
-        self._persistencia.guardar_configuracion(self._configuracion)
 
     def autenticar(self, cedula: str, contrasena: str) -> Persona:
         """Valida credenciales de acceso y establece el usuario activo."""

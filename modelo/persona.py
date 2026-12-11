@@ -255,7 +255,7 @@ class Persona:
 
             self.validar_datos()
             self._objetivo.calcular_metas(self.calcular_gasto_energetico_total())
-        except Exception:
+        except (ErrorValidacion, ValueError, TypeError, OverflowError):
             (
                 self._nombre,
                 self._edad,

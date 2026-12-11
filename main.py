@@ -8,6 +8,7 @@ if str(RUTA_BASE) not in sys.path:
     sys.path.insert(0, str(RUTA_BASE))
 
 from controlador.controlador_principal import ControladorPrincipal
+from modelo.excepciones import ErrorNutricore
 
 
 def iniciar_aplicacion() -> int:
@@ -15,7 +16,7 @@ def iniciar_aplicacion() -> int:
     try:
         controlador = ControladorPrincipal()
         return controlador.iniciar()
-    except Exception as error:
+    except ErrorNutricore as error:
         print(f"Error critico al iniciar NutriCore: {error}", file=sys.stderr)
         return 1
 

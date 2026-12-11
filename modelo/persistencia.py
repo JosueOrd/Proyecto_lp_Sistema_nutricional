@@ -10,7 +10,6 @@ from modelo.excepciones import ErrorPersistencia
 from modelo.persona import Persona
 from modelo.rutas import (
     RUTA_ARCHIVO_ALIMENTOS,
-    RUTA_ARCHIVO_CONFIGURACION,
     RUTA_ARCHIVO_PERSONAS,
     asegurar_directorios_sistema,
     resolver_ruta_datos,
@@ -18,7 +17,7 @@ from modelo.rutas import (
 
 
 class InterfazPersistencia(ABC):
-    """Contrato abstracto para la persistencia de entidades y configuracion."""
+    """Contrato abstracto para la persistencia de entidades."""
 
     @abstractmethod
     def guardar_personas(self, personas: list[Persona]) -> None:
@@ -36,14 +35,6 @@ class InterfazPersistencia(ABC):
     def cargar_alimentos(self) -> list[Alimento] | None:
         """Carga el catalogo de alimentos o devuelve None si no existe archivo."""
 
-    @abstractmethod
-    def guardar_configuracion(self, configuracion: dict[str, Any]) -> None:
-        """Almacena la configuracion general del sistema."""
-
-    @abstractmethod
-    def cargar_configuracion(self) -> dict[str, Any] | None:
-        """Carga la configuracion general o devuelve None si no existe archivo."""
-
 
 class GestorPersistenciaArchivos(InterfazPersistencia):
     """Gestiona la serializacion y deserializacion en archivos binarios con pickle."""
@@ -52,12 +43,10 @@ class GestorPersistenciaArchivos(InterfazPersistencia):
         self,
         ruta_personas: str | Path = RUTA_ARCHIVO_PERSONAS,
         ruta_alimentos: str | Path = RUTA_ARCHIVO_ALIMENTOS,
-        ruta_configuracion: str | Path = RUTA_ARCHIVO_CONFIGURACION,
     ) -> None:
         asegurar_directorios_sistema()
         self._ruta_personas = resolver_ruta_datos(ruta_personas)
         self._ruta_alimentos = resolver_ruta_datos(ruta_alimentos)
-        self._ruta_configuracion = resolver_ruta_datos(ruta_configuracion)
 
     @property
     def ruta_personas(self) -> Path:
@@ -66,10 +55,6 @@ class GestorPersistenciaArchivos(InterfazPersistencia):
     @property
     def ruta_alimentos(self) -> Path:
         return self._ruta_alimentos
-
-    @property
-    def ruta_configuracion(self) -> Path:
-        return self._ruta_configuracion
 
     def _escribir_pickle(self, ruta: Path, datos: Any, descripcion: str) -> None:
         """Serializa un objeto en disco garantizando que su directorio exista."""
@@ -131,13 +116,3 @@ class GestorPersistenciaArchivos(InterfazPersistencia):
 
     def cargar_alimentos(self) -> list[Alimento] | None:
         return self._leer_pickle(self._ruta_alimentos, list, "alimentos")
-
-    def guardar_configuracion(self, configuracion: dict[str, Any]) -> None:
-        self._escribir_pickle(
-            self._ruta_configuracion,
-            dict(configuracion),
-            "la configuración",
-        )
-
-    def cargar_configuracion(self) -> dict[str, Any] | None:
-        return self._leer_pickle(self._ruta_configuracion, dict, "configuración")

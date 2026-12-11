@@ -15,7 +15,7 @@ El sistema esta construido en Python 3.14 con PyQt6 bajo la arquitectura Modelo-
 - `ventanas/`: archivos de diseno de interfaz `.ui` creados para Qt Designer y sus modulos `.py` generados con `pyuic6`.
 - `vista/`: clases de vista que enlazan los formularios generados, cargan recursos graficos por ruta absoluta y aplican reglas visuales.
 - `controlador/`: controladores especializados (`ControladorAcceso`, `ControladorPrincipal`, `ControladorPersona`, `ControladorAlimento`, `ControladorConsumo`, `ControladorObjetivo`, `ControladorReporte`).
-- `datos/`: carpeta creada automaticamente donde se almacenan `personas.pkl`, `alimentos.pkl` y `configuracion.pkl`.
+- `datos/`: carpeta creada automaticamente donde se almacenan `personas.pkl` y `alimentos.pkl`.
 - `imagenes/`: recursos graficos del sistema (`logo_nutricore.png`, `icono_registrar.png`, `icono_listar.png`, `icono_mostrar.png`, `icono_acerca_de.png`).
 
 ---

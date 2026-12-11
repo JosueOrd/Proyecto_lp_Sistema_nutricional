@@ -10,7 +10,6 @@ RUTA_DOCUMENTACION = RUTA_BASE / "documentacion"
 
 RUTA_ARCHIVO_PERSONAS = RUTA_DATOS / "personas.pkl"
 RUTA_ARCHIVO_ALIMENTOS = RUTA_DATOS / "alimentos.pkl"
-RUTA_ARCHIVO_CONFIGURACION = RUTA_DATOS / "configuracion.pkl"
 
 IMAGENES_SISTEMA = {
     "logo": "logo_nutricore.png",

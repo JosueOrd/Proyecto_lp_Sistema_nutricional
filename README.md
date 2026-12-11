@@ -68,7 +68,6 @@ La contraseña inicial se asigna automáticamente con el valor de la cédula. Cu
 - Presione **Modificar usuario** para actualizar sus datos.
 - Presione **Eliminar usuario** para eliminarla después de confirmar la acción.
 - El administrador principal `admin` no puede eliminarse.
-- Tampoco puede eliminarse el usuario que tiene la sesión activa.
 
 ## Uso de las funcionalidades
 
@@ -86,8 +85,7 @@ El sistema utiliza esta información para calcular:
 
 - Tasa metabólica basal.
 - Gasto energético total.
-- Meta diaria de calorías.
-- Meta diaria de proteínas, carbohidratos y grasas.
+- Meta diaria de calorías, proteínas, carbohidratos y grasas.
 
 ### Catálogo de alimentos
 
@@ -231,7 +229,7 @@ El sistema aplica el patrón Modelo-Vista-Controlador (MVC):
 - `vista/`: clases que presentan la información y enlazan los formularios.
 - `ventanas/`: interfaces `.ui` y clases Python generadas para PyQt6.
 - `controlador/`: coordina las acciones del usuario con el modelo.
-- `datos/`: archivos persistidos de usuarios, alimentos y configuración.
+- `datos/`: archivos persistidos de usuarios y alimentos.
 - `imagenes/`: recursos gráficos utilizados por las ventanas.
 
 ## Bibliotecas utilizadas
@@ -239,23 +237,19 @@ El sistema aplica el patrón Modelo-Vista-Controlador (MVC):
 - **Python 3.14:** lenguaje principal de la aplicación.
 - **PyQt6:** creación de ventanas, diálogos, tablas y controles gráficos.
 - **pathlib:** manejo de rutas absolutas dentro del proyecto.
-- **pickle:** almacenamiento binario de personas, alimentos y configuración.
+- **pickle:** almacenamiento binario de personas y alimentos.
 - **datetime:** representación y filtrado de fechas.
 - **functools.reduce:** acumulación funcional de consumos y totales.
 - **hashlib:** procesamiento de las contraseñas del usuario.
 - **ABC y typing:** definición de contratos y tipado de clases y métodos.
 
-Las librerías externas principales son **PyQt6** y el entorno de ejecución de **Python**.
+## Ejecución del proyecto
 
-## Ejecutar el proyecto
-
-Ubique una terminal en la raíz del proyecto y ejecute:
+Desde la raíz del proyecto, ejecute la aplicación:
 
 ```bash
 python main.py
 ```
-
-También puede iniciar el archivo [main.py](main.py) desde su entorno de Python.
 
 Al ejecutar el sistema por primera vez, se crea automáticamente:
 
@@ -269,6 +263,5 @@ El sistema almacena la información en:
 
 - `datos/personas.pkl`: usuarios y sus historiales.
 - `datos/alimentos.pkl`: catálogo de alimentos.
-- `datos/configuracion.pkl`: configuración general.
 
 Los datos se guardan automáticamente al registrar, modificar o eliminar usuarios y alimentos, y al cambiar contraseñas o consumo diario.
